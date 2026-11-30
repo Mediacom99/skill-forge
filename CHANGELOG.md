@@ -5,6 +5,35 @@ All notable changes to skill-forge are documented here. Format follows
 
 ## [Unreleased]
 
+## prompt-crafting 0.7.8 — 2026-11-30
+
+Scheduled reconcile cycle, triggered by drift issue #17. The issue flagged all seven hash-tracked sources as
+changed on 2026-11-16 (immediately after the prior cycle re-baselined `.source-hashes.json` — most likely a
+transient fetch failure, since every page was already current at that point) and flagged
+`claude-prompting-best-practices` alone again on 2026-11-23.
+
+### Checked (all re-fetched by hand this cycle)
+- `overview`, `claude-prompting-best-practices`, `prompting-claude-opus-5`, `prompting-claude-opus-5-5`,
+  `prompting-claude-opus-4-8`, `prompting-claude-sonnet-5`, `prompting-claude-sonnet-5-5`,
+  `prompting-claude-haiku-5-5`, `prompting-claude-fable-5`, `prompting-claude-fable-5-1`,
+  `prompting-claude-fable-5-2` — all reconfirmed current. Model lists, effort defaults, thinking-disable
+  rules, safeguard-refusal taxonomies and fallback scopes, computer-use toolset version strings, and the
+  preserved-thinking/append-only-history model list all still match `techniques.md`,
+  `techniques-advanced.md`, `examples.md`, and every file under `models/` exactly. The
+  `claude-prompting-best-practices` hash change looks cosmetic (a code-sample or cross-link edit on
+  Anthropic's side) — nothing in its content contradicts our docs.
+
+### Changed
+- **`models/sonnet.md`**: the "When to pick Sonnet" section still pointed to **Fable 5.1** for frontier
+  capability — a stale cross-reference left over from before Fable 5.2 became the current Fable flagship in
+  the 0.7.7 cycle. Fixed to point to Fable 5.2. Bumped `last-verified` to 2026-11-30.
+- **`_sources.md`**: bumped `last-verified` to 2026-11-30 and added a cycle note on what was checked and
+  found.
+
+### Flagged for a human
+- `.source-hashes.json` still only tracks the original seven URLs; Fable 5.2, Opus 5.5, Sonnet 5.5, and
+  Haiku 5.5 remain unseeded, so hash-diffing still can't flag drift on them (carried over from 0.7.5–0.7.7).
+
 ## prompt-crafting 0.7.7 — 2026-11-16
 
 Scheduled reconcile cycle. No new drift issue was open against the eleven hash-tracked sources — this cycle

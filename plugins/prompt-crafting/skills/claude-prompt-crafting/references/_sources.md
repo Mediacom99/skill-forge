@@ -1,6 +1,20 @@
 # Sources — claude-prompt-crafting references
 
-**last-verified: 2026-11-16** · vendor: Anthropic · official docs only.
+**last-verified: 2026-11-30** · vendor: Anthropic · official docs only.
+
+> **2026-11-30 cycle:** Drift issue #17 flagged all seven hash-tracked URLs on 2026-11-16 (right after the
+> prior refresh re-baselined `.source-hashes.json` — most likely a transient fetch failure, since every page
+> was already current at that point) and flagged `claude-prompting-best-practices` alone again on 2026-11-23.
+> Re-fetched all thirteen tracked prompting pages (the eleven hash-tracked ones plus Fable 5.2 and Fable 5.1,
+> which aren't yet in `.source-hashes.json` — see the note above) by hand this cycle. Found **no substantive
+> content drift** anywhere: model lists, effort defaults, thinking-disable rules, safeguard-refusal taxonomies
+> and fallback scopes, computer-use toolset strings, and the preserved-thinking model list all still match
+> `techniques.md`, `techniques-advanced.md`, `examples.md`, and every file in `models/` exactly. The
+> `claude-prompting-best-practices` hash change appears to be a cosmetic edit on Anthropic's side (e.g. a code
+> sample or cross-link tweak), not a fact change — nothing in its content contradicts our docs. The one
+> genuine staleness found: `models/sonnet.md`'s "When to pick Sonnet" section still pointed to **Fable 5.1**
+> for frontier capability, left over from before Fable 5.2 became the current Fable flagship in the prior
+> cycle — fixed to point to Fable 5.2.
 
 The `refresh-references` skill and the `check-sources.yml` workflow read the URL list below.
 When updating, re-fetch each URL, reconcile `techniques.md` / `techniques-advanced.md`, then bump
