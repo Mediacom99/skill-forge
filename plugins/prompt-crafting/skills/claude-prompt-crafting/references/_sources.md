@@ -1,20 +1,26 @@
 # Sources — claude-prompt-crafting references
 
-**last-verified: 2026-11-30** · vendor: Anthropic · official docs only.
+**last-verified: 2026-12-07** · vendor: Anthropic · official docs only.
 
-> **2026-11-30 cycle:** Drift issue #17 flagged all seven hash-tracked URLs on 2026-11-16 (right after the
-> prior refresh re-baselined `.source-hashes.json` — most likely a transient fetch failure, since every page
-> was already current at that point) and flagged `claude-prompting-best-practices` alone again on 2026-11-23.
-> Re-fetched all thirteen tracked prompting pages (the eleven hash-tracked ones plus Fable 5.2 and Fable 5.1,
-> which aren't yet in `.source-hashes.json` — see the note above) by hand this cycle. Found **no substantive
-> content drift** anywhere: model lists, effort defaults, thinking-disable rules, safeguard-refusal taxonomies
-> and fallback scopes, computer-use toolset strings, and the preserved-thinking model list all still match
-> `techniques.md`, `techniques-advanced.md`, `examples.md`, and every file in `models/` exactly. The
-> `claude-prompting-best-practices` hash change appears to be a cosmetic edit on Anthropic's side (e.g. a code
-> sample or cross-link tweak), not a fact change — nothing in its content contradicts our docs. The one
-> genuine staleness found: `models/sonnet.md`'s "When to pick Sonnet" section still pointed to **Fable 5.1**
-> for frontier capability, left over from before Fable 5.2 became the current Fable flagship in the prior
-> cycle — fixed to point to Fable 5.2.
+> **2026-12-07 cycle:** No new drift issue was open beyond #17 (already addressed by the 2026-11-30 cycle;
+> `.source-hashes.json`'s `last_updated` is still 2026-11-30, so the check-sources Action hasn't flagged
+> anything since). Re-fetched all thirteen tracked prompting pages plus both untracked "what's new" pages (#12,
+> #14) by hand regardless. Two findings:
+> 1. **Resolved — Haiku 5.5 does return `reasoning_extraction`.** Flagged as an open question for two prior
+>    cycles (2026-11-02, 2026-11-16/30). The dedicated Haiku 5.5 page's own bulleted category list still omits
+>    it, but a later paragraph in the same "Safeguard refusals" section names it directly, and the cross-model
+>    `refusals-and-fallback` page (new source #15, untracked) now lists Claude Haiku 5.5 among the models that
+>    can return a `reasoning_extraction` decline. Fixed in `models/haiku.md` — Haiku 5.5 now has the full
+>    5-category taxonomy, matching Sonnet 5.5.
+> 2. **Source #12 has moved.** `fable-5-1/whats-new-fable-5-1` now 307-redirects to the plain
+>    `fable-5-1/overview` page, which doesn't restate the "Refusals, fallback, and billing" section. The
+>    fallback-target fact it supported is kept (nothing found contradicts it) but flagged — see row #12 below.
+>
+> Everything else re-checked clean: model lists, effort defaults/ladders, thinking-disable rules, the
+> `between_tools` mode, computer-use toolset strings, and the preserved-thinking model list (still the same
+> seven models) all still match `techniques.md`, `techniques-advanced.md`, `examples.md`, and every other
+> `models/` file exactly. No new model generation (no "5.6" of any family) has shipped. `frontier_llm` is
+> still absent from Opus 5.5's own page as fetched this cycle — re-check again next cycle.
 
 The `refresh-references` skill and the `check-sources.yml` workflow read the URL list below.
 When updating, re-fetch each URL, reconcile `techniques.md` / `techniques-advanced.md`, then bump
@@ -32,10 +38,11 @@ the `last-verified` dates here and in those files.
 | 8 | https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-1 | **Fable 5.1 / Mythos 5.1** (**legacy as of this cycle — superseded by Fable 5.2, #13**; added 2026-09-07): effort re-sweep, progress updates, tool-call batching, append-only history, writing density, chat formatting, quoting sources, finishing the task, compaction summaries, scope/test sprawl, low-effort search, safeguard false positives, targeted edits, long outputs, async subagents, vision crop/zoom |
 | 9 | https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5 | **Opus 5.5** (current Opus flagship; added 2026-09-28): effort default drops to `medium`, thinking cannot be disabled at all, migrating a thinking-disabled Opus 5 integration, two new safeguard-refusal categories (biology, reasoning-extraction), unattended-run text-only turn-ends, progress-update mechanics, multi-app exploration, multiagent time budgets, chat thinking instructions, pasted-text marking, vision tooling, frontend defaults |
 | 10 | https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-5 | **Sonnet 5.5** (current Sonnet flagship; added 2026-10-12): recalibrated effort (workload-dependent starting point), the new `between_tools` lowest-thinking setting, initiative/scope steering, JSON output on reasoning tasks, progress updates, tool use in chat, mid-turn-user-message injection misread, coding verification, tolerant tool-call handling, vision tooling, 5-category safeguard refusals (`cyber`/`bio`/`frontier_llm`/`reasoning_extraction`/`general_harms`) with partial fallback |
-| 11 | https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-haiku-5-5 | **Haiku 5.5** (current Haiku flagship; added 2026-10-12) — **first-ever dedicated Haiku prompting page**: first Haiku model with `effort` levels (replaces `budget_tokens`), search grounding with today's date, JSON output with custom tools, early-stopping prevention, coding verification, mid-turn-user-message injection misread, chatbot system-prompt adherence, 4-category safeguard refusals (`cyber`/`frontier_llm`/`bio`/`general_harms`, no `reasoning_extraction`), no server-side fallback |
-| 12 | https://platform.claude.com/docs/en/models/fable-5-1/whats-new-fable-5-1 | **Untracked, cited only to resolve a specific fact** (not added to `.source-hashes.json` — out of scope, owned by the check-sources Action): its "Refusals, fallback, and billing" section states "The permitted fallback targets for Claude Fable 5.1 are Claude Opus 4.8 and Claude Opus 5" — resolves the fallback-target ambiguity flagged in `models/fable.md` for four prior cycles (the dedicated 5.1 prompting page, #8, links here instead of naming a model itself) |
+| 11 | https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-haiku-5-5 | **Haiku 5.5** (current Haiku flagship; added 2026-10-12) — **first-ever dedicated Haiku prompting page**: first Haiku model with `effort` levels (replaces `budget_tokens`), search grounding with today's date, JSON output with custom tools, early-stopping prevention, coding verification, mid-turn-user-message injection misread, chatbot system-prompt adherence, 5-category safeguard refusals (`cyber`/`frontier_llm`/`bio`/`general_harms`/`reasoning_extraction` — the last stated in prose rather than the page's own bulleted list; resolved 2026-12-07, see below), no server-side fallback |
+| 12 | ~~https://platform.claude.com/docs/en/models/fable-5-1/whats-new-fable-5-1~~ — **moved this cycle**, now 307-redirects to https://platform.claude.com/docs/en/models/fable-5-1/overview | **Retired.** The dedicated "What's new in Claude Fable 5.1" page, including its "Refusals, fallback, and billing" section, is gone; the overview page it now redirects to doesn't restate the fact, and its own "Resources" card list no longer links to a "what's new" page at all. The fact this source supported — "the permitted fallback targets for Claude Fable 5.1 are Claude Opus 4.8 and Claude Opus 5," cited in `models/fable.md` — is **kept unchanged** (nothing fetched this cycle contradicts it, and the general `refusals-and-fallback` page, #15, doesn't publish per-model fallback targets in its text either) but can no longer be independently re-verified from a live Anthropic page. **Flagged for a human:** if this fact matters going forward, confirm Fable 5.1's current fallback targets via Anthropic support or the Models API's `allowed_fallback_models` field rather than this page. |
 | 13 | https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2 | **New this cycle — Fable 5.2 / Mythos 5.2 (now the current Fable flagship, superseding 5.1).** Discovered via the Fable 5.1 model-overview page ("Claude Fable 5.1 is a legacy model, and Claude Fable 5.2 is the current Fable model") and the best-practices page's (#2) now-updated model-guidance table. Covers: effort calibration, finishing the whole task, approvals, code ownership, user-facing progress updates, subagent delegation expectations, caution that builds up across sessions, reviewing prompts/harnesses written for earlier models, writing reports for low-context readers, and a widened (5-category) safeguard-refusal taxonomy. **Not yet added to `.source-hashes.json`** — out of scope this cycle, owned by the check-sources Action; flagged below alongside the still-missing Opus 5.5 / Sonnet 5.5 / Haiku 5.5 entries |
-| 14 | https://platform.claude.com/docs/en/models/fable-5-2/whats-new-fable-5-2 | **New this cycle, untracked** (cited only for facts the dedicated prompting page, #13, doesn't itself state): its "Refusals, fallback, and billing" section names the permitted fallback targets for Claude Fable 5.2 as Claude Opus 4.8 and Claude Opus 5 (same as 5.1); also the source for the four breaking API changes (prefix-check 400s, thinking-block model-pairing, `computer_20251124` retirement, advisor-tool pairing) and pricing (Fable 5.2 input/output run ~20% cheaper than Fable 5.1) |
+| 14 | https://platform.claude.com/docs/en/models/fable-5-2/whats-new-fable-5-2 | **Untracked** (cited only for facts the dedicated prompting page, #13, doesn't itself state): its "Refusals, fallback, and billing" section names the permitted fallback targets for Claude Fable 5.2 as Claude Opus 4.8 and Claude Opus 5 (same as 5.1); also the source for the four breaking API changes (prefix-check 400s, thinking-block model-pairing, `computer_20251124` retirement, advisor-tool pairing) and pricing (Fable 5.2 input/output run ~20% cheaper than Fable 5.1). Re-fetched this cycle, unchanged. |
+| 15 | https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback | **New this cycle, untracked** (cross-model page covering every current model's refusal mechanics; not added to `.source-hashes.json` — out of scope, owned by the check-sources Action): its `reasoning_extraction`-category model list now names Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, the matching Mythos models, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, **and Claude Haiku 5.5** — resolving the open question of whether Haiku 5.5 carries that category (see `models/haiku.md` and the taxonomy note below). Its general category table (`cyber`/`bio`/`frontier_llm`/`reasoning_extraction`/`general_harms`) doesn't restrict any of the other four categories by model, so it can't confirm or rule out whether Fable 5.1's taxonomy is still narrower than Fable 5.2's three-vs-five-category distinction in `models/fable.md` — left unchanged pending stronger evidence either way. |
 
 ## Reference files → sources
 Which source backs which reference file (reconcile the file when its backing source drifts). Each per-model
@@ -108,8 +115,11 @@ file also carries its own `last-verified` header.
   only family that moved.
 - **Safeguard refusal category taxonomy is widening and diverging by model** — Opus 5.5 names 3 categories
   (biology, cybersecurity, `reasoning_extraction`); **Sonnet 5.5 names 5** (`cyber`, `bio`, `frontier_llm`,
-  `reasoning_extraction`, `general_harms`); **Haiku 5.5 names 4** (`cyber`, `frontier_llm`, `bio`,
-  `general_harms` — **no** `reasoning_extraction`); **Fable 5.2 names 5 plus a `null` fallback** (`cyber`,
+  `reasoning_extraction`, `general_harms`); **Haiku 5.5 also names 5**, matching Sonnet 5.5 (`cyber`,
+  `frontier_llm`, `bio`, `general_harms`, and `reasoning_extraction` — **resolved 2026-12-07:** its own page's
+  category list omits `reasoning_extraction`, but states it separately in the same section, and the cross-model
+  `refusals-and-fallback` page (#15) now lists Haiku 5.5 among the models that return it, settling two prior
+  cycles' open question); **Fable 5.2 names 5 plus a `null` fallback** (`cyber`,
   `bio`, `frontier_llm`, `reasoning_extraction`, `general_harms`, `null`) — widened this cycle from Fable
   5.1's 3 (`cyber`, `bio`, `reasoning_extraction`, no `frontier_llm`/`general_harms`), now matching Sonnet
   5.5's taxonomy plus the explicit `null` catch-all. `frontier_llm` (declining requests that could assist a
@@ -117,9 +127,12 @@ file also carries its own `last-verified` header.
   Opus 5.5's own page as fetched this cycle; recheck next cycle whether Opus 5.5 gains it too. **Resolved
   2026-11-02:** the dedicated **Opus 5** page (previous generation, #3) carries its own "Reasoning in the
   response" section naming `reasoning_extraction` — so that category was not new to Opus 5.5, only
-  **biology** was. Re-fetch the best-practices page's own cross-model note (its "rely on thinking instead"
-  list names Opus 5, Opus 5.5, Fable 5.2, Fable 5.1, Fable 5, and Sonnet 5.5 for this as of this cycle — still
-  not Haiku 5.5) if the model list there changes again. **Server-side fallback scope also diverges by
+  **biology** was. **Changed this cycle:** the best-practices page's (#2) "rely on thinking instead" note no
+  longer inlines its own model list — it now links out to the `refusals-and-fallback` page's (#15) "Keep
+  reasoning in thinking blocks" section, whose list names Claude Fable 5.2, Fable 5.1, and Fable 5 (plus the
+  matching Mythos models), Opus 5.5, Opus 5, Sonnet 5.5, **and Haiku 5.5** — so "still not Haiku 5.5",
+  carried in this note for three prior cycles, is now resolved the other way: Haiku 5.5 is included. Re-fetch
+  #15 if that list changes again. **Server-side fallback scope also diverges by
   model**: Opus 5.5 retries every category except `reasoning_extraction`; **Sonnet 5.5 retries only `cyber`
   and `frontier_llm`** (not `bio`, `reasoning_extraction`, or `general_harms`); **Haiku 5.5 has no
   server-side fallback at all**; **Fable 5.2 and Fable 5.1 both fall back to Claude Opus 4.8 or Claude

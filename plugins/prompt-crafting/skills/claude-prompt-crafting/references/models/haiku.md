@@ -1,7 +1,9 @@
 <!--
-last-verified: 2026-10-12
+last-verified: 2026-12-07
 sources: _sources.md #11 — prompting-claude-haiku-5-5 (dedicated Haiku 5.5 page — first-ever dedicated
          Haiku prompting page, current Haiku flagship)
+         _sources.md #15 — refusals-and-fallback (untracked, cross-model page; cited only to confirm the
+         reasoning_extraction category below)
 scope: Per-model tuning for Claude Haiku 5.5 (current Haiku flagship, claude-haiku-5-5). Loaded at craft time
 only when the target model is Haiku. Haiku 4.5 is now the legacy generation (no dedicated page of its own;
 see the closing section).
@@ -95,8 +97,11 @@ is the **first Haiku model with a dedicated prompting page and with `effort` lev
   `stop_details.category` naming one of: **`cyber`** (vuln-finding allowed; high-risk dual-use not — can
   trigger on benign security work too), **`frontier_llm`** (assisting a competing model's development),
   **`bio`** (everyday health/education unaffected), **`general_harms`** (another usage-policy area; can
-  trigger on benign work). Note: **no `reasoning_extraction` category** is named on this page, unlike Opus 5.5
-  / Sonnet 5.5 — recheck next cycle whether that's a permanent difference or an omission.
+  trigger on benign work), and **`reasoning_extraction`** (asking the model to reproduce its reasoning in the
+  response text — drop such instructions and read `display: "summarized"` thinking instead). **Resolved this
+  cycle:** this page's own category list omits `reasoning_extraction`, but a later paragraph in the same
+  section names it directly, and the cross-model refusals-and-fallback page now lists Haiku 5.5 among the
+  models that can return it — so it's a 5th category, not an omission, matching Sonnet 5.5's full taxonomy.
 - These refusal categories are new if migrating from Haiku 4.5.
 - **No server-side fallback exists for Haiku 5.5** — handle `stop_reason: "refusal"` in your own client;
   resending the same request usually returns another refusal.
