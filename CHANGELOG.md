@@ -5,6 +5,76 @@ All notable changes to skill-forge are documented here. Format follows
 
 ## [Unreleased]
 
+## prompt-crafting 0.7.9 — 2026-12-07
+
+Scheduled reconcile cycle. No new drift issue was open beyond #17 (already addressed by the 0.7.8 cycle), and
+`.source-hashes.json`'s `last_updated` is still 2026-11-30, so the check-sources Action hasn't flagged anything
+new. Re-fetched all thirteen tracked prompting pages, both untracked "what's new" pages (Fable 5.1, Fable 5.2),
+and the cross-model `refusals-and-fallback` page by hand regardless.
+
+### Checked
+- `overview`, `claude-prompting-best-practices`, `prompting-claude-opus-5`, `prompting-claude-opus-5-5`,
+  `prompting-claude-opus-4-8`, `prompting-claude-sonnet-5`, `prompting-claude-sonnet-5-5`,
+  `prompting-claude-haiku-5-5`, `prompting-claude-fable-5`, `prompting-claude-fable-5-1`,
+  `prompting-claude-fable-5-2`, `fable-5-2/whats-new-fable-5-2`, `refusals-and-fallback` — model lists, effort
+  defaults/ladders, the `between_tools` mode, thinking-disable rules, computer-use toolset strings, and the
+  preserved-thinking model list (still the same seven models) all still match the reference files exactly. No
+  new model generation has shipped for any of the four families.
+
+### Changed
+- **`models/haiku.md`**: resolved a question open since the 0.7.6 cycle — Claude Haiku 5.5 does return the
+  `reasoning_extraction` refusal category. Its own prompting page's bulleted category list omits it, but a
+  later paragraph in the same section names it, and the cross-model `refusals-and-fallback` page now lists
+  Haiku 5.5 among the models that return it. Haiku 5.5's taxonomy is now 5 categories, matching Sonnet 5.5.
+  Bumped `last-verified` to 2026-12-07.
+- **`_sources.md`**: flagged source #12 (`fable-5-1/whats-new-fable-5-1`) as moved — it now 307-redirects to
+  the plain `fable-5-1/overview` page, which drops the "Refusals, fallback, and billing" section. Kept the
+  fallback-target fact it supported (nothing found contradicts it) but flagged it as no longer independently
+  verifiable from a live page. Added source #15 (`refusals-and-fallback`, untracked) and corrected a stale
+  claim that its "rely on thinking instead" model list excluded Haiku 5.5 — it doesn't anymore (see above).
+  Bumped `last-verified` to 2026-12-07 and added a cycle note.
+
+### Flagged for a human
+- Source #12's retirement means the "Fable 5.1 falls back to Opus 4.8 / Opus 5" fact (`models/fable.md`) now
+  rests only on last cycle's reading, with no live per-model fallback-target page to re-check it against. If
+  this matters, confirm via Anthropic support or the Models API's `allowed_fallback_models` field instead.
+- Whether Fable 5.1's refusal taxonomy is still narrower than Fable 5.2's (3 vs. 5 named categories,
+  `models/fable.md`) couldn't be confirmed or ruled out this cycle: the general `refusals-and-fallback` page's
+  category table doesn't restrict `cyber`/`bio`/`frontier_llm`/`general_harms` by model, and Fable 5.1's own
+  prompting page doesn't enumerate its categories either (links out instead). Left unchanged pending stronger
+  evidence; a human may want to check directly.
+- `.source-hashes.json` still only tracks the original seven URLs; Fable 5.2, Opus 5.5, Sonnet 5.5, and
+  Haiku 5.5 remain unseeded (carried over from 0.7.5–0.7.8).
+
+## prompt-crafting 0.7.8 — 2026-11-30
+
+Scheduled reconcile cycle, triggered by drift issue #17. The issue flagged all seven hash-tracked sources as
+changed on 2026-11-16 (immediately after the prior cycle re-baselined `.source-hashes.json` — most likely a
+transient fetch failure, since every page was already current at that point) and flagged
+`claude-prompting-best-practices` alone again on 2026-11-23.
+
+### Checked (all re-fetched by hand this cycle)
+- `overview`, `claude-prompting-best-practices`, `prompting-claude-opus-5`, `prompting-claude-opus-5-5`,
+  `prompting-claude-opus-4-8`, `prompting-claude-sonnet-5`, `prompting-claude-sonnet-5-5`,
+  `prompting-claude-haiku-5-5`, `prompting-claude-fable-5`, `prompting-claude-fable-5-1`,
+  `prompting-claude-fable-5-2` — all reconfirmed current. Model lists, effort defaults, thinking-disable
+  rules, safeguard-refusal taxonomies and fallback scopes, computer-use toolset version strings, and the
+  preserved-thinking/append-only-history model list all still match `techniques.md`,
+  `techniques-advanced.md`, `examples.md`, and every file under `models/` exactly. The
+  `claude-prompting-best-practices` hash change looks cosmetic (a code-sample or cross-link edit on
+  Anthropic's side) — nothing in its content contradicts our docs.
+
+### Changed
+- **`models/sonnet.md`**: the "When to pick Sonnet" section still pointed to **Fable 5.1** for frontier
+  capability — a stale cross-reference left over from before Fable 5.2 became the current Fable flagship in
+  the 0.7.7 cycle. Fixed to point to Fable 5.2. Bumped `last-verified` to 2026-11-30.
+- **`_sources.md`**: bumped `last-verified` to 2026-11-30 and added a cycle note on what was checked and
+  found.
+
+### Flagged for a human
+- `.source-hashes.json` still only tracks the original seven URLs; Fable 5.2, Opus 5.5, Sonnet 5.5, and
+  Haiku 5.5 remain unseeded, so hash-diffing still can't flag drift on them (carried over from 0.7.5–0.7.7).
+
 ## prompt-crafting 0.7.7 — 2026-11-16
 
 Scheduled reconcile cycle. No new drift issue was open against the eleven hash-tracked sources — this cycle

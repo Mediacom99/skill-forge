@@ -1,5 +1,5 @@
 <!--
-last-verified: 2026-10-12
+last-verified: 2026-11-30
 sources: _sources.md #10 — prompting-claude-sonnet-5-5 (dedicated Sonnet 5.5 page, current Sonnet flagship)
          _sources.md #6 — prompting-claude-sonnet-5 (previous Sonnet generation; deltas in a dedicated section)
 scope: Per-model tuning for Claude Sonnet 5.5 (current Sonnet flagship, claude-sonnet-5-5). Loaded at craft time
@@ -190,5 +190,5 @@ Sonnet 5's own tuning still applies where 5.5 didn't change it. What differs tar
 ## When to pick Sonnet
 - Default for balanced production prompts, API pipelines, and coding/agentic tasks. Step **up to Opus 5.5**
   (current Opus flagship — see `models/opus.md`) for the hardest agentic-coding / enterprise / long-horizon
-  work (or **Fable 5.1** for frontier capability); step **down to Haiku 5.5** for high-volume, latency-sensitive,
-  well-scoped tasks.
+  work (or **Fable 5.2**, the current Fable flagship, for frontier capability — see `models/fable.md`); step
+  **down to Haiku 5.5** for high-volume, latency-sensitive, well-scoped tasks.
