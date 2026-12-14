@@ -1,5 +1,5 @@
 <!--
-last-verified: 2026-11-16
+last-verified: 2026-12-14
 scope: Worked before/after examples for the Claude craft step. Illustrative, not exhaustive.
 -->
 
@@ -135,7 +135,8 @@ cleanup, which the follow-up rule bounds), the **obstacles-vs-blockers distincti
 "check your last paragraph for a promise" line that was specific to Fable 5.1, since 5.2's failure mode is
 stopping at an *ordinary* obstacle rather than ending the turn on a plan), and the **plain-language report
 instruction** (5.2's reports can otherwise run dense for a reader who saw none of the work). It **never asks
-the agent to echo or explain its reasoning** (that risks the `reasoning_extraction` refusal, which falls back
-to Opus 4.8 or Opus 5 on both Fable 5.2 and the legacy Fable 5.1); effort is `high`, 5.2's default. Tuned for
+the agent to echo or explain its reasoning** (that risks the `reasoning_extraction` refusal, which has no
+recommended fallback on either Fable 5.2 or the legacy Fable 5.1 — the decline is returned to you, not
+retried); effort is `high`, 5.2's default. Tuned for
 Haiku instead, the same spec would get a tighter, example-led classification prompt; for Opus, explicit scope
 statements.

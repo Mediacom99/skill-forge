@@ -1,8 +1,9 @@
 <!--
-last-verified: 2026-11-02
+last-verified: 2026-12-14
 sources: _sources.md #9 — prompting-claude-opus-5-5 (dedicated Opus 5.5 page, current Opus flagship)
          _sources.md #3 — prompting-claude-opus-5 (previous Opus generation; deltas in a dedicated section)
          _sources.md #7 — prompting-claude-opus-4-8 (legacy; deltas in a dedicated section)
+         _sources.md #15 — refusals-and-fallback (cross-model; cited for the `cryptanalysis` category's model scope)
 scope: Per-model tuning for Claude Opus 5.5 (current Opus flagship, claude-opus-5-5). Loaded at craft time only
 when the target model is Opus. Opus 5 and legacy Opus 4.8 deltas are in their own sections below.
 -->
@@ -47,15 +48,19 @@ Opus 5.5 has no disabled-thinking mode, so a former `thinking: {type: "disabled"
 - **Read responses by block type**, not by assuming text comes first — a reply may open with a `thinking`
   block (empty under the default `display: "omitted"`).
 
-## Safeguard refusals — one category new since Opus 5
+## Safeguard refusals — one category new since Opus 5, plus a narrow cryptography carve-out
 Runs safety classifiers for **biology** (new — same classifier as Fable 5.1's; everyday health/education
 questions are unaffected; apply to the Life Sciences Verification Program if it blocks legitimate work),
 **cybersecurity** (finding vulnerabilities in source code is allowed; high-risk dual-use activity is not —
 unchanged from Opus 5), and **reasoning extraction** (declines a request that pushes the model to reproduce
 its internal reasoning in the response text; fix as above — the Opus 5 page now documents this category too,
-see below, so it is not new to 5.5). A decline returns `stop_reason: "refusal"` with a `stop_details` category.
-Server-side fallback retries on a fallback model for every category **except** `reasoning_extraction`, which
-is returned to you instead of retried.
+see below, so it is not new to 5.5). **New this cycle:** a narrow safeguard, shared only with Fable
+5.2/Mythos 5.2, can return a **`cryptanalysis`** refusal (or a plain `cyber` one — handle both) for research
+aimed at breaking widely used cryptography deployed in real-world systems, including legacy/deprecated
+schemes; some benign math research can trigger it too, and the Cyber Verification Program doesn't lift it. A
+decline returns `stop_reason: "refusal"` with a `stop_details` category. Server-side fallback retries on a
+fallback model for every category **except** `reasoning_extraction`, which is returned to you instead of
+retried.
 
 ## Unattended agentic runs — text-only turn-ends before the task is done
 On long multi-part tasks, some progress updates end the turn as text with no tool call

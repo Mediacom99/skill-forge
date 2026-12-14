@@ -1,9 +1,10 @@
 <!--
-last-verified: 2026-11-16
+last-verified: 2026-12-14
 sources: _sources.md #13 — prompting-claude-fable-5-2 (Fable 5.2 / Mythos 5.2 — the default target here, current frontier)
          _sources.md #8 — prompting-claude-fable-5-1 (Fable 5.1 / Mythos 5.1 — now legacy, previous generation)
          _sources.md #4 — prompting-claude-fable-5 (Fable 5 / Mythos 5 — the base Fable 5.1 built on)
-         _sources.md #14 — whats-new-fable-5-2 (untracked, cited only for the refusal-fallback targets and breaking API changes)
+         _sources.md #14 — whats-new-fable-5-2 (untracked, cited only for the breaking API changes; no longer states fallback targets directly)
+         _sources.md #16 — fallback-credit (untracked, cited for current per-model fallback targets)
 scope: Per-model tuning for the Fable family (frontier — long-horizon, agentic, ambiguity-tolerant).
 Written for Claude Fable 5.2 / Mythos 5.2; what differs on the legacy Fable 5.1 / Mythos 5.1 and
 Fable 5 / Mythos 5 generations is in the sections below. Loaded at craft time only when the target
@@ -156,17 +157,23 @@ Fable 5.1 is now a legacy model.
   separate items. Leave out unnecessary detail unless asked, but keep the key context."* Made final reports
   less dense (fewer semicolons) and shortened sentences on workflow-automation tasks in testing.
 
-## Safeguard refusals & fallback — taxonomy widened to match Sonnet 5.5
-- Now names **five** categories (up from Fable 5.1's three) plus an uncategorized fallback: **`cyber`**
-  (vuln-finding in source code allowed; high-risk dual-use not), **`bio`** (everyday health/education
-  unaffected), **`frontier_llm`** (assisting a competing model's development — new to the Fable family this
-  generation), **`reasoning_extraction`** (don't ask the model to reproduce its reasoning as response text —
-  read `display: "summarized"` thinking instead), **`general_harms`** (another usage-policy area; can trigger
-  on benign work), and **`null`** (refusal doesn't map to a named category). A decline returns
-  `stop_reason: "refusal"` with a `stop_details` object.
-- **Fallback targets are Claude Opus 4.8 and Claude Opus 5** (confirmed on the untracked whats-new page, #14
-  — the dedicated prompting page still doesn't name a model itself). Server-side fallback (beta) retries on
-  the recommended target per category; categories with no recommended fallback, such as
+## Safeguard refusals & fallback — taxonomy widened to match Sonnet 5.5, plus a narrow cryptography carve-out
+- Now names **six** categories (up from Fable 5.1's three) plus an uncategorized fallback: **`cyber`**
+  (vuln-finding in source code allowed; high-risk dual-use not; shared only with Opus 5.5, a narrow safeguard
+  under this category can also return a refusal for research aimed at breaking widely used cryptography
+  deployed in real-world systems, including legacy/deprecated schemes — some benign math research can
+  trigger it too), **`cryptanalysis`** (**new this cycle** — the dedicated category for that same narrow
+  safeguard; these refusals can carry either category, so handle both; the Cyber Verification Program
+  doesn't lift either), **`bio`** (everyday health/education unaffected), **`frontier_llm`** (assisting a
+  competing model's development — new to the Fable family this generation), **`reasoning_extraction`**
+  (don't ask the model to reproduce its reasoning as response text — read `display: "summarized"` thinking
+  instead), **`general_harms`** (another usage-policy area; can trigger on benign work), and **`null`**
+  (refusal doesn't map to a named category). A decline returns `stop_reason: "refusal"` with a
+  `stop_details` object.
+- **Fallback targets are Claude Fable 5.1, Claude Opus 5, and Claude Opus 4.8** (**changed this cycle** —
+  Fable 5.1 is a new addition to the list; confirmed on the `fallback-credit` page, #16, since the untracked
+  whats-new page, #14, no longer states targets directly and now only links out to it). Server-side fallback
+  (beta) retries on the recommended target per category; categories with no recommended fallback, such as
   `reasoning_extraction`, return the refusal to you instead.
 - False positives are down vs. 5.1's launch and source-code vulnerability finding is permitted; the three
   triggers that raise odds on the Fable family persist: compile-check phrasing (ask *"are there any bugs in
@@ -204,9 +211,10 @@ guidance for them are 5.1-specific — don't port 5.2's wording verbatim:
 - **Long outputs at `xhigh`/`max`** can get drafted once in thinking, then written again in the reply — run
   these at `high`, or leave `max_tokens` headroom for both and say thinking and output share one budget.
 - **Safeguard refusals: three categories** (`cyber`, `bio`, `reasoning_extraction`, no `frontier_llm` /
-  `general_harms`) — narrower than 5.2's five. Fallback targets are the same (Claude Opus 4.8 and Claude
-  Opus 5), confirmed on the linked, untracked "What's new in Claude Fable 5.1" page (#12) — the dedicated
-  prompting page doesn't name a model itself.
+  `general_harms` / `cryptanalysis`) — narrower than 5.2's six. Fallback targets are unchanged at Claude
+  Opus 4.8 and Claude Opus 5, confirmed independently this cycle on the `fallback-credit` page (#16) — the
+  dedicated prompting page doesn't name a model itself, and the page that previously confirmed this (#12) no
+  longer exists as a live, dedicated page.
 - **Client-side compaction:** tell it exactly what a summary must keep — problems and how they were
   resolved, options tried or set aside, anything asked/decided/ruled out stated exactly, where things stand,
   what's open, hard-to-reconstruct specifics — keep the user's words near-verbatim, condense your own
