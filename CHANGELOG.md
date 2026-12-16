@@ -5,6 +5,58 @@ All notable changes to skill-forge are documented here. Format follows
 
 ## [Unreleased]
 
+## prompt-crafting 0.7.10 — 2026-12-14
+
+Scheduled reconcile cycle. Re-fetched all thirteen tracked prompting pages plus the untracked cross-model and
+"what's new" pages (Fable 5.1, Fable 5.2, `refusals-and-fallback`), and pulled in one new untracked page
+(`fallback-credit`) discovered while chasing a changed fact on the Fable 5.2 "what's new" page.
+
+### Checked
+- `overview`, `claude-prompting-best-practices`, `prompting-claude-opus-5`, `prompting-claude-opus-5-5`,
+  `prompting-claude-opus-4-8`, `prompting-claude-sonnet-5`, `prompting-claude-sonnet-5-5`,
+  `prompting-claude-haiku-5-5`, `prompting-claude-fable-5`, `prompting-claude-fable-5-1`,
+  `prompting-claude-fable-5-2`, `fable-5-2/whats-new-fable-5-2`, `refusals-and-fallback`,
+  `fable-5-1/overview` (the retired "what's new" redirect target) — model lists, effort defaults/ladders,
+  the `between_tools` mode, thinking-disable rules, computer-use toolset strings, and the preserved-thinking
+  model list (still the same seven models) all still match the reference files exactly. No new model
+  generation has shipped for any of the four families.
+
+### Changed
+- **`models/opus.md`**, **`models/fable.md`**: added a new refusal category, `cryptanalysis` — a narrow,
+  cyber-adjacent safeguard for research aimed at breaking widely used cryptography (including
+  legacy/deprecated schemes), confirmed on the dedicated Opus 5.5 page, the dedicated Fable 5.2 page, and
+  the cross-model `refusals-and-fallback` page's category table. Scoped to Claude Fable 5.2 / Mythos 5.2 and
+  Claude Opus 5.5 only; these refusals can carry either `cryptanalysis` or plain `cyber`, so both are now
+  documented. Fable 5.2's taxonomy note is now 6 named categories plus `null` (was 5 plus `null`).
+  Bumped `last-verified` to 2026-12-14 on both files.
+- **`models/fable.md`**: Claude Fable 5.2's permitted fallback targets changed — now Claude Fable 5.1, Claude
+  Opus 5, and Claude Opus 4.8 (three, Fable 5.1 added), per the newly-found `fallback-credit` page. The
+  Fable 5.2 "what's new" page that previously stated the (now outdated) two-target answer in text no longer
+  does so directly; it links out to `fallback-credit` instead. Claude Fable 5.1's own fallback targets are
+  unchanged (Claude Opus 4.8 and Claude Opus 5), now independently re-confirmed by the same new page.
+- **`examples.md`**: corrected a pre-existing inaccuracy found while verifying the fallback-target change
+  above — the Fable 5.2 worked example claimed the `reasoning_extraction` refusal "falls back to Opus 4.8 or
+  Opus 5," but every source checked agrees that category has no recommended fallback on any Fable
+  generation; the decline is returned to the caller, not retried. Bumped `last-verified` to 2026-12-14.
+- **`_sources.md`**: added source #16 (`fallback-credit`, untracked). Updated rows #9, #13, #14, #15 for the
+  `cryptanalysis` category and the fallback-target change; resolved the row #12 "flagged for a human" note
+  from the 2026-12-07 cycle, since source #16 now independently re-confirms the fact #12 used to support.
+  Bumped `last-verified` to 2026-12-14 and added a cycle note.
+
+### Flagged for a human
+- Whether Fable 5.1's refusal taxonomy is still narrower than Fable 5.2's (3 vs. 6 named categories,
+  `models/fable.md`) couldn't be confirmed or ruled out this cycle: the general `refusals-and-fallback` page's
+  category table doesn't restrict `bio`/`frontier_llm`/`general_harms` by model, and Fable 5.1's own
+  prompting page doesn't enumerate its categories either (links out instead). Left unchanged pending
+  stronger evidence; carried over from the 0.7.9 cycle.
+- A narrow platform nuance on the new `fallback-credit` page — on Google Cloud (Google-managed) and Amazon
+  Bedrock only, Claude Fable 5.1 as a fallback *target* there accepts credit only from a `cryptanalysis`
+  refusal — was judged too granular for this lean reference and left out. Worth a second look if anyone
+  builds a manual retry against Fable 5.1 on those platforms specifically.
+- `.source-hashes.json` still only tracks the original seven URLs; Fable 5.2, Opus 5.5, Sonnet 5.5, and
+  Haiku 5.5 remain unseeded (carried over from 0.7.5–0.7.9). Editing that file is out of scope for this
+  skill — it's owned exclusively by the check-sources Action.
+
 ## prompt-crafting 0.7.9 — 2026-12-07
 
 Scheduled reconcile cycle. No new drift issue was open beyond #17 (already addressed by the 0.7.8 cycle), and
