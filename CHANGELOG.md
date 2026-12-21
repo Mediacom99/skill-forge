@@ -5,6 +5,55 @@ All notable changes to skill-forge are documented here. Format follows
 
 ## [Unreleased]
 
+## prompt-crafting 0.7.11 — 2026-12-21
+
+Scheduled reconcile cycle. Re-fetched all thirteen tracked prompting pages plus the untracked cross-model
+pages (`refusals-and-fallback`, `fallback-credit`), and found both had been restructured since the last
+cycle: the content they used to carry inline now lives on three new reference subpages, pulled in this cycle
+as untracked sources (`refusals-and-fallback/reference/fallback-models`,
+`refusals-and-fallback/reference/categories`, `preserved-thinking/prefix-checks`).
+
+### Checked
+- `overview`, `claude-prompting-best-practices`, `prompting-claude-opus-5`, `prompting-claude-opus-5-5`,
+  `prompting-claude-opus-4-8`, `prompting-claude-sonnet-5`, `prompting-claude-sonnet-5-5`,
+  `prompting-claude-haiku-5-5`, `prompting-claude-fable-5`, `prompting-claude-fable-5-1`,
+  `prompting-claude-fable-5-2`, `fable-5-2/whats-new-fable-5-2`, `refusals-and-fallback`, `fallback-credit`,
+  and the three newly-discovered reference subpages — model lists, effort defaults/ladders, thinking-disable
+  rules, the `between_tools` mode, computer-use toolset strings, and the refusal-category taxonomy per model
+  all still match the reference files exactly, apart from the two findings below. No new model generation has
+  shipped for any of the four families.
+
+### Changed
+- **`models/fable.md`**: the "Preserved thinking / append-only history" section stated a uniform
+  account-date-gated 400 across all seven preserved-thinking models. The new `preserved-thinking/prefix-checks`
+  page shows this is wrong for three of them — **Claude Fable 5.2, Mythos 5.2, and Mythos 5.1 always 400**
+  on an invalidated thinking block, unconditionally; only **Fable 5.1, Opus 5.5, Sonnet 5.5, and Haiku 5.5**
+  have the account-date-gated "possible 400" behavior, and only on Amazon Bedrock and Google Cloud (Google
+  managed). Rewrote the section to state the split correctly. Also corrected the "If the target is Claude
+  Fable 5" section's fallback-target claim: the canonical `fallback-models` reference table lists **Claude
+  Opus 5 and Claude Opus 4.8** as Fable 5's permitted targets, not just Opus 4.8 as the Fable 5 page's own
+  prose (our only prior source for that fact) implied. Bumped `last-verified` to 2026-12-21.
+- **`techniques-advanced.md`**: tightened the brief preserved-thinking mention in the tool-use section to
+  match the corrected per-model split above, instead of implying every listed model is account-date-gated.
+  Bumped `last-verified` to 2026-12-21.
+- **`models/opus.md`**: re-pointed its `cryptanalysis`-category citation from `refusals-and-fallback` (#15)
+  to the new `reference/categories` page (#19), which now carries that table; re-verified every fact the
+  file cites against the new page and found no content change needed. Bumped `last-verified` to 2026-12-21.
+- **`_sources.md`**: added sources #17 (`reference/fallback-models`), #18 (`preserved-thinking/prefix-checks`),
+  and #19 (`reference/categories`); updated rows #14, #15, #16 to describe the restructuring and point future
+  cycles at the pages that now actually carry these facts; updated the "Reference files → sources" table and
+  the preserved-thinking and Fable-fallback volatile-item bullets to match the corrected facts above. Bumped
+  `last-verified` to 2026-12-21 and replaced the cycle note.
+
+### Flagged for a human
+- Whether Fable 5.1's refusal taxonomy is still narrower than Fable 5.2's (3 vs. 6 named categories,
+  `models/fable.md`) still couldn't be confirmed or ruled out this cycle: neither the new `reference/categories`
+  page nor Fable 5.1's own prompting page gives Fable 5.1 a category count of its own. Left unchanged pending
+  stronger evidence; carried over from the 0.7.9/0.7.10 cycles.
+- `.source-hashes.json` still only tracks the original seven URLs; Fable 5.2, Opus 5.5, Sonnet 5.5, and
+  Haiku 5.5 remain unseeded (carried over from 0.7.5–0.7.10). Editing that file is out of scope for this
+  skill — it's owned exclusively by the check-sources Action.
+
 ## prompt-crafting 0.7.10 — 2026-12-14
 
 Scheduled reconcile cycle. Re-fetched all thirteen tracked prompting pages plus the untracked cross-model and

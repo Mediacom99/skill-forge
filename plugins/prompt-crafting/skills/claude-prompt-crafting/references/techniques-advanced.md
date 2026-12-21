@@ -1,5 +1,5 @@
 <!--
-last-verified: 2026-11-16
+last-verified: 2026-12-21
 sources: see _sources.md (official Anthropic prompt-engineering docs)
 scope: DEEP APPENDIX — load only for agentic / tool-use / long-context / RAG / multi-agent /
 eval prompts, or under --deep. The lean core is in techniques.md.
@@ -48,7 +48,8 @@ eval prompts, or under --deep. The lean core is in techniques.md.
 - **Keep the history append-only.** Append each assistant turn exactly as returned, thinking blocks included.
   Rewriting `system`/`tools`, injecting-then-removing per-turn reminders, or summarizing older turns in place
   breaks the prompt cache — and on Fable 5.2, Fable 5.1, Opus 5.5, Sonnet 5.5, and Haiku 5.5 invalidates every
-  later thinking block (a 400 for newer accounts). Put per-turn reminders in turn-scoped system messages and
+  later thinking block (Fable 5.2 always 400s; the others 400 only for newer accounts on some platforms — see
+  `models/fable.md`). Put per-turn reminders in turn-scoped system messages and
   let server-side compaction / context editing do the trimming.
 - **Never put user-authored text inside a `tool_result` block, and don't place harness reminders right after
   one on every turn.** On Sonnet 5.5 and Haiku 5.5, text that lands immediately after a tool result — a

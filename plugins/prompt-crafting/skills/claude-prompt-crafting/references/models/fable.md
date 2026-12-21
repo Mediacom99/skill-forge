@@ -1,10 +1,11 @@
 <!--
-last-verified: 2026-12-14
+last-verified: 2026-12-21
 sources: _sources.md #13 — prompting-claude-fable-5-2 (Fable 5.2 / Mythos 5.2 — the default target here, current frontier)
          _sources.md #8 — prompting-claude-fable-5-1 (Fable 5.1 / Mythos 5.1 — now legacy, previous generation)
          _sources.md #4 — prompting-claude-fable-5 (Fable 5 / Mythos 5 — the base Fable 5.1 built on)
          _sources.md #14 — whats-new-fable-5-2 (untracked, cited only for the breaking API changes; no longer states fallback targets directly)
-         _sources.md #16 — fallback-credit (untracked, cited for current per-model fallback targets)
+         _sources.md #17 — refusals-and-fallback/reference/fallback-models (untracked; the canonical permitted-fallback-target table, which now supersedes #16 for that fact)
+         _sources.md #18 — preserved-thinking/prefix-checks (untracked; cited for the per-model 400-vs-possible-400 split)
 scope: Per-model tuning for the Fable family (frontier — long-horizon, agentic, ambiguity-tolerant).
 Written for Claude Fable 5.2 / Mythos 5.2; what differs on the legacy Fable 5.1 / Mythos 5.1 and
 Fable 5 / Mythos 5 generations is in the sections below. Loaded at craft time only when the target
@@ -221,9 +222,14 @@ guidance for them are 5.1-specific — don't port 5.2's wording verbatim:
   reasoning. (Server-side compaction already does this.)
 
 ## Preserved thinking / append-only history (shared across the current family)
-Editing earlier turns invalidates later thinking blocks — a 400 for accounts created on or after
-**2026-08-31** on Claude Fable 5.2, Mythos 5.2, Fable 5.1, Mythos 5.1, Opus 5.5, Sonnet 5.5, and Haiku 5.5
-(not Fable 5/Mythos 5, Opus 5, or Sonnet 5). Keep the conversation append-only: per-turn reminders as
+Editing earlier turns invalidates later thinking blocks, but the failure mode is no longer uniform across the
+seven models that have preserved thinking at all — **corrected this cycle, the account-date gate doesn't
+apply to every one of them.** **Claude Fable 5.2, Mythos 5.2, and Mythos 5.1 always 400** on an invalidated
+block. **Fable 5.1, Opus 5.5, Sonnet 5.5, and Haiku 5.5 only *may* 400:** on Amazon Bedrock and Google Cloud
+(Google managed) the 400 applies to accounts/projects that first used Claude there on or after
+**2026-08-31**; otherwise (or for accounts there from before that date) the stale thinking can instead reach
+the model unbilled, with no error. (Fable 5/Mythos 5, Opus 5, and Sonnet 5 have no preserved thinking at
+all.) Keep the conversation append-only: per-turn reminders as
 turn-scoped system messages, instruction/tool changes via mid-conversation system messages, no rewriting
 `system`/`tools` or summarizing older turns in place; let server-side compaction or context editing trim
 instead. The opt-in `thinking.block_binding.prefix_mismatch_behavior: "drop_block"` (beta,
@@ -268,7 +274,9 @@ The 5.1/5.2 deltas above don't apply; two behaviors **invert** relative to 5.1/5
 - Preserved thinking, turn-scoped batching nudges, mannered prose, low-effort search triggering, whole-file
   rewrites, the `xhigh`/`max` output-headroom note, the widened refusal taxonomy, and the "say who owns the
   code" / "make reports easy to follow" additions are **not** Fable 5 behaviors or options — don't port them.
-  Fallback target is Claude Opus 4.8 (stated directly on the Fable 5 page).
+  **Permitted fallback targets are Claude Opus 5 and Claude Opus 4.8** — **corrected this cycle**: the
+  Fable 5 page's own prose names only Opus 4.8, but the canonical fallback-models reference table lists
+  both as permitted.
 
 ## Migration note
 - Skills/prompts tuned for **prior generations** are often too prescriptive for this family and can hurt
