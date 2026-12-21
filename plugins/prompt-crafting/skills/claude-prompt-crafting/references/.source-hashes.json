@@ -1,13 +1,13 @@
 {
   "_comment": "Content snapshots for the check-sources.yml drift detector. Only the page's article body is hashed (see check_sources.py). hash=null means not yet captured; the workflow populates and commits real hashes on first run, then compares on each scheduled run. Null every value when normalize() changes, so the next run re-baselines instead of reporting drift on all of them.",
-  "last_updated": "2026-12-15",
+  "last_updated": "2026-12-21",
   "sources": {
-    "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview": "2d0c6d65abc57f474012200b63dc6534399d331618fa36d17b55f8cf1452897d",
-    "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices": "78c40f4a259844ccec9059366f87be3e4eff54658bcf1d25d709220a457b053a",
-    "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-4-8": "3075c6f51962ff04004cb2a75458b4c3b08070b24cb2cec9150e51756f934f6d",
-    "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5": "4440c9b85e1b6641effd6e62cd7c27c4ecf70d1f7adeed7b727c9cb52a1b67da",
-    "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5": "1ffc4bcb6eb2b9c8ec7a107168b558fa697b7324a8e3a604db59c855ae19aeb2",
-    "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5": "2e8924c77420c554dba9cc3d02a8a5c186c56ff4b11f49e8d502e59ab464b0d4",
-    "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-1": "044782e5a141aade87fcb9f772962cc22d4ee3a2597ff66745e606d4d02e1961"
+    "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview": "3256da235e47bd46fcde5eccb6fab0554d9e9d802a149dca59c86ba181aec571",
+    "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices": "50d535654daaa1fe5372d8f2f2c0da8dff3e65750de77b1b3aaab5b60a9e1339",
+    "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-4-8": "eb214a54feef31cfa3dbb37b14f739c302073bc2b06f45be8807623d150f9388",
+    "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5": "689d596e7703f6dfe5b4c9a64a8ea1dbb7c1044b792a518fc5ddc5e7e37aae7f",
+    "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5": "b40252725c10c3704de01fbe789f4ee013033e0129484ecc91ef2e1a11a68fad",
+    "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5": "587abf527bfdc646890fa280062e5261c819f709031eef9e2fcf9c4ea8d1368c",
+    "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-1": "9d2d2e1bc0ee8001b089f93f62c089e5e60f73fc3fe8f880ef876e55f7debb00"
   }
 }
