@@ -1,9 +1,9 @@
 <!--
-last-verified: 2026-12-14
+last-verified: 2026-12-21
 sources: _sources.md #9 — prompting-claude-opus-5-5 (dedicated Opus 5.5 page, current Opus flagship)
          _sources.md #3 — prompting-claude-opus-5 (previous Opus generation; deltas in a dedicated section)
          _sources.md #7 — prompting-claude-opus-4-8 (legacy; deltas in a dedicated section)
-         _sources.md #15 — refusals-and-fallback (cross-model; cited for the `cryptanalysis` category's model scope)
+         _sources.md #19 — refusals-and-fallback/reference/categories (untracked; cited for the `cryptanalysis` category's model scope — supersedes #15, which now only links out to it)
 scope: Per-model tuning for Claude Opus 5.5 (current Opus flagship, claude-opus-5-5). Loaded at craft time only
 when the target model is Opus. Opus 5 and legacy Opus 4.8 deltas are in their own sections below.
 -->

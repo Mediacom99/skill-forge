@@ -1,36 +1,41 @@
 # Sources — claude-prompt-crafting references
 
-**last-verified: 2026-12-14** · vendor: Anthropic · official docs only.
+**last-verified: 2026-12-21** · vendor: Anthropic · official docs only.
 
-> **2026-12-14 cycle:** Re-fetched all thirteen tracked prompting pages plus the untracked cross-model and
-> "what's new" pages (#12, #14, #15), and pulled in one new untracked page (#16, `fallback-credit`) discovered
-> while chasing a changed fact on #14. Two genuine findings, both fixed:
-> 1. **New refusal category — `cryptanalysis`.** A narrow, cyber-adjacent safeguard for research aimed at
->    breaking widely used cryptography (including legacy/deprecated schemes) now has its own named category,
->    scoped to **Claude Fable 5.2, Claude Mythos 5.2, and Claude Opus 5.5 only** (confirmed on all three of:
->    the dedicated Fable 5.2 page, #13; the dedicated Opus 5.5 page, #9; and the cross-model categories table
->    on #15). These refusals can carry either `cryptanalysis` or plain `cyber`, so handle both. Not present on
->    Sonnet 5.5, Haiku 5.5, or Fable 5.1's own pages as fetched this cycle. Fixed in `models/opus.md` and
->    `models/fable.md`.
-> 2. **Fable 5.2's fallback targets changed — Fable 5.1 added.** Last cycle's `models/fable.md` cited #14 for
->    "Claude Opus 4.8 and Claude Opus 5" as Fable 5.2's only fallback targets. As fetched this cycle, #14 no
->    longer states targets directly at all — its "Refusals, fallback, and billing" section now only links out
->    to a `Fallback credit` page for them. That page (new source #16) states Fable 5.2's permitted fallback
->    targets as **Claude Fable 5.1, Claude Opus 5, and Claude Opus 4.8** — three, not two. It also
->    independently re-confirms Fable 5.1's own targets are unchanged (Opus 4.8 + Opus 5), which **resolves the
->    row #12 flag** from two cycles ago (that fact no longer depends on the retired "what's new" page alone).
->    Fixed in `models/fable.md`.
->
-> Also corrected a pre-existing inaccuracy in `examples.md` unrelated to source drift, found while verifying
-> the fallback claim above: it stated the `reasoning_extraction` refusal "falls back to Opus 4.8 or Opus 5,"
-> but every source checked (#13, #14, #15, `models/fable.md` itself) agrees that category has no recommended
-> fallback — the decline is returned to the caller, not retried. Fixed.
+> **2026-12-21 cycle:** Re-fetched all thirteen tracked prompting pages plus the untracked cross-model pages
+> (#14, #15, #16), and discovered that #15 (`refusals-and-fallback`) and #16 (`fallback-credit`) have both
+> been restructured since last cycle: the category table and the per-model fallback-target list they used to
+> carry inline now live on dedicated reference subpages, newly added below as **#17** (`fallback-models`),
+> **#18** (`preserved-thinking/prefix-checks`, pulled in while re-verifying the preserved-thinking claim), and
+> **#19** (`categories`). Three genuine findings, all fixed:
+> 1. **Preserved thinking's 400 isn't uniformly account-date-gated.** Every `models/*.md` file (and the
+>    volatile item below) stated "a 400 for accounts created on or after 2026-08-31" across all seven
+>    preserved-thinking models alike. The new #18 shows this is wrong for three of them: **Claude Fable 5.2,
+>    Mythos 5.2, and Mythos 5.1 always 400** on an invalidated thinking block, unconditionally. Only **Fable
+>    5.1, Opus 5.5, Sonnet 5.5, and Haiku 5.5** have the account-date-gated "possible 400" behavior, and even
+>    then only on Amazon Bedrock and Google Cloud (Google managed) — elsewhere, or for pre-cutoff
+>    accounts/projects there, the stale block can reach the model unbilled with no error at all. Fixed in
+>    `models/fable.md` (the shared section) and `techniques-advanced.md`'s brief mention.
+> 2. **Fable 5's fallback targets were incomplete.** `models/fable.md` cited the Fable 5 page's own prose for
+>    "Claude Opus 4.8" as its only fallback target. The canonical table at #17 lists **Claude Opus 5 and
+>    Claude Opus 4.8** — two targets, not one; the Fable 5 page's prose just never mentioned the first. Fixed
+>    in `models/fable.md`.
+> 3. **#15/#16 restructured; citations updated.** The general `refusals-and-fallback` page no longer states
+>    its own category-to-model scoping or per-model fallback targets inline — it now links out to the new
+>    `reference/categories` (#19) and `reference/fallback-models` (#17) subpages. Likewise `fallback-credit`
+>    (#16) dropped the "Where it works" section a prior cycle's note described; the authoritative per-model
+>    target table now lives only at #17. Re-pointed the citations in `models/fable.md` and in the table below
+>    so future cycles check the pages that actually carry these facts, rather than the general landing pages.
+>    (Re-fetched both new reference pages' content against every current claim in
+>    `models/opus.md`, `models/sonnet.md`, and `models/haiku.md` too — all of it, including the `cryptanalysis`
+>    scoping from last cycle and every other category/fallback fact, still matches exactly; no other file
+>    needed a change.)
 >
 > Everything else re-checked clean: model lists, effort defaults/ladders, thinking-disable rules, the
-> `between_tools` mode, computer-use toolset strings, and the preserved-thinking model list (still the same
-> seven models) all still match `techniques.md`, `techniques-advanced.md`, and every other `models/` file
-> exactly. No new model generation (no "5.6" of any family) has shipped. `frontier_llm` is still absent from
-> Opus 5.5's own page as fetched this cycle — re-check again next cycle.
+> `between_tools` mode, computer-use toolset strings, and the refusal-category taxonomy per model all still
+> match `techniques.md`, `techniques-advanced.md`, `examples.md`, and every `models/` file exactly. No new
+> model generation (no "5.6" of any family) has shipped. `frontier_llm` is still absent from Opus 5.5's own
+> page as fetched this cycle — re-check again next cycle.
 
 The `refresh-references` skill and the `check-sources.yml` workflow read the URL list below.
 When updating, re-fetch each URL, reconcile `techniques.md` / `techniques-advanced.md`, then bump
@@ -51,9 +56,12 @@ the `last-verified` dates here and in those files.
 | 11 | https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-haiku-5-5 | **Haiku 5.5** (current Haiku flagship; added 2026-10-12) — **first-ever dedicated Haiku prompting page**: first Haiku model with `effort` levels (replaces `budget_tokens`), search grounding with today's date, JSON output with custom tools, early-stopping prevention, coding verification, mid-turn-user-message injection misread, chatbot system-prompt adherence, 5-category safeguard refusals (`cyber`/`frontier_llm`/`bio`/`general_harms`/`reasoning_extraction` — the last stated in prose rather than the page's own bulleted list; resolved 2026-12-07, see below), no server-side fallback |
 | 12 | ~~https://platform.claude.com/docs/en/models/fable-5-1/whats-new-fable-5-1~~ — redirects to https://platform.claude.com/docs/en/models/fable-5-1/overview | **Retired**, confirmed again this cycle (still 307-redirects; the overview page's "Resources" card list still has no "what's new" link). **Resolved 2026-12-14** — the fact this source supported ("the permitted fallback targets for Claude Fable 5.1 are Claude Opus 4.8 and Claude Opus 5," cited in `models/fable.md`) is now independently re-confirmed by new source #16 (`fallback-credit`), which states the same two targets directly. The prior cycle's "flagged for a human" note no longer applies. |
 | 13 | https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2 | **Fable 5.2 / Mythos 5.2 (current Fable flagship, superseding 5.1).** Discovered 2026-11-30 via the Fable 5.1 model-overview page ("Claude Fable 5.1 is a legacy model, and Claude Fable 5.2 is the current Fable model") and the best-practices page's (#2) now-updated model-guidance table. Covers: effort calibration, finishing the whole task, approvals, code ownership, user-facing progress updates, subagent delegation expectations, caution that builds up across sessions, reviewing prompts/harnesses written for earlier models, writing reports for low-context readers, and a safeguard-refusal taxonomy — **re-fetched 2026-12-14: now six named categories plus `null`**, up from the five previously recorded (its own bulleted list now names `cryptanalysis` alongside `cyber`, `bio`, `frontier_llm`, `reasoning_extraction`, `general_harms`). **Not yet added to `.source-hashes.json`** — out of scope this cycle, owned by the check-sources Action; flagged below alongside the still-missing Opus 5.5 / Sonnet 5.5 / Haiku 5.5 entries |
-| 14 | https://platform.claude.com/docs/en/models/fable-5-2/whats-new-fable-5-2 | **Untracked** (cited only for facts the dedicated prompting page, #13, doesn't itself state): the source for the four breaking API changes (prefix-check 400s, thinking-block model-pairing, `computer_20251124` retirement, advisor-tool pairing) and pricing (Fable 5.2 input/output run ~20% cheaper than Fable 5.1) — both re-fetched 2026-12-14, unchanged. **Changed this cycle:** its "Refusals, fallback, and billing" section no longer states Claude Fable 5.2's permitted fallback targets directly — it previously named "Claude Opus 4.8 and Claude Opus 5" in text, but now only links out to the `fallback-credit` page for that fact. See new source #16, which gives the current (and different) answer. |
-| 15 | https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback | **Untracked** (cross-model page covering every current model's refusal mechanics; not added to `.source-hashes.json` — out of scope, owned by the check-sources Action): its `reasoning_extraction`-category model list names Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, the matching Mythos models, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, and Claude Haiku 5.5 (unchanged this cycle). **Changed this cycle:** its general category table now has a dedicated `"cryptanalysis"` row (distinct from `"cyber"`, which can fire instead — handle both), and explicitly scopes the related cryptography carve-out under `"cyber"` to **Claude Fable 5.2, Claude Mythos 5.2, and Claude Opus 5.5 only**. Doesn't restrict the other categories by model, so still can't confirm or rule out whether Fable 5.1's taxonomy is narrower than Fable 5.2's — left unchanged pending stronger evidence either way. |
-| 16 | https://platform.claude.com/docs/en/build-with-claude/fallback-credit | **New this cycle, untracked** (covers the manual-retry "fallback credit" mechanism; not added to `.source-hashes.json` — out of scope, owned by the check-sources Action). Fetched to chase a fact #14 stopped stating directly: its "Where it works" section gives each model's permitted fallback targets. **Claude Fable 5.2:** Claude Fable 5.1, Claude Opus 5, and Claude Opus 4.8 (three — Fable 5.1 is new to this list vs. what #14 said last cycle). **Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5:** Claude Opus 4.8 and Claude Opus 5 (unchanged). **Claude Opus 5:** Claude Opus 4.8. **Claude Sonnet 5.5:** Claude Sonnet 5. Also notes a platform-specific nuance (Google Cloud Google-managed / Amazon Bedrock only: Fable 5.1 as a fallback *target* there accepts credit only from a `cryptanalysis` refusal) — judged too narrow for this lean reference and not folded in. |
+| 14 | https://platform.claude.com/docs/en/models/fable-5-2/whats-new-fable-5-2 | **Untracked** (cited only for facts the dedicated prompting page, #13, doesn't itself state): the source for the four breaking API changes (prefix-check 400s, thinking-block model-pairing, `computer_20251124` retirement, advisor-tool pairing) and pricing (Fable 5.2 input/output run ~20% cheaper than Fable 5.1) — re-fetched again 2026-12-21, unchanged. Its "Refusals, fallback, and billing" section still only links out (to #17) rather than stating Claude Fable 5.2's fallback targets directly. |
+| 15 | https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback | **Untracked** (cross-model landing page covering every current model's refusal mechanics; not added to `.source-hashes.json` — out of scope, owned by the check-sources Action). **Restructured this cycle:** no longer states category scoping or fallback targets inline — it now links out to dedicated reference subpages for both, new sources #19 (`reference/categories`) and #17 (`reference/fallback-models`); see those rows for the facts this row used to carry. Still confirms, in its own availability tables, that classifier refusals and (separately) Managed Agents support are live on the same model set as before (no new model). |
+| 16 | https://platform.claude.com/docs/en/build-with-claude/fallback-credit | Covers the manual-retry "fallback credit" discount mechanism. **Restructured this cycle:** the "Where it works" section a prior cycle's note described (per-model permitted fallback targets) is gone from this page — it's now a beta-feature guide (usage, redemption, availability-by-platform) with no per-model target list of its own. The authoritative target table now lives only at #17; don't cite this page for fallback targets going forward. Untracked, not added to `.source-hashes.json` — out of scope, owned by the check-sources Action. |
+| 17 | https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/reference/fallback-models | **New this cycle, untracked** (the canonical "Permitted fallback models" table; supersedes #16 for this fact; not added to `.source-hashes.json` — out of scope). **Claude Fable 5.2:** Claude Fable 5.1, Claude Opus 5, Claude Opus 4.8. **Claude Fable 5.1, Claude Fable 5:** Claude Opus 5, Claude Opus 4.8 — **note Claude Fable 5 also permits Opus 5**, not just Opus 4.8 as `models/fable.md` previously (and incorrectly) stated from the Fable 5 page's own prose; fixed this cycle. **Claude Opus 5.5:** Claude Opus 5, Claude Opus 4.8. **Claude Opus 5:** Claude Opus 4.8. **Claude Sonnet 5.5:** Claude Sonnet 5. **Claude Haiku 5.5:** none (no server-side fallback, no fallback credit). Also notes the same Fable-5.1-as-target cryptanalysis-only nuance on Bedrock/Google-managed that #16 used to carry — still judged too narrow for this lean reference. |
+| 18 | https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/prefix-checks | **New this cycle, untracked** (not added to `.source-hashes.json` — out of scope). Its "What each model does when the prefix check fails" table shows the 400-on-invalidated-thinking-block behavior is **not** uniform across the seven preserved-thinking models as every `models/*.md` file previously stated: **Claude Fable 5.2, Claude Mythos 5.2, and Claude Mythos 5.1 always 400** (unconditional); **Claude Fable 5.1, Claude Opus 5.5, Claude Sonnet 5.5, and Claude Haiku 5.5 only "possibly" 400**, gated by account/project first-use date (on or after 2026-08-31) and only on Amazon Bedrock and Google Cloud (Google managed) — elsewhere, or for pre-cutoff accounts there, the stale block can reach the model unbilled with no error. Fixed in `models/fable.md` and `techniques-advanced.md`. |
+| 19 | https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/reference/categories | **New this cycle, untracked** (the category-to-model scoping table that used to live inline on #15; not added to `.source-hashes.json` — out of scope). Confirms, unchanged from last cycle: `cryptanalysis` scoped to **Claude Fable 5.2, Claude Mythos 5.2, and Claude Opus 5.5 only**; Claude Sonnet 5.5 and Claude Haiku 5.5 have "all but `cryptanalysis`" (5 categories); Claude Opus 5 has "fewer" categories than Opus 5.5 (no `cryptanalysis`, matching the existing `models/opus.md` note). `reasoning_extraction`'s model list is unchanged (Fable 5.2/5.1/5 + matching Mythos, Opus 5.5, Opus 5, Sonnet 5.5, Haiku 5.5). Still doesn't give Fable 5.1 a full category count of its own, so the open question of whether its taxonomy is narrower than Fable 5.2's (carried in `models/fable.md` as "three categories") remains unresolved pending stronger evidence. |
 
 ## Reference files → sources
 Which source backs which reference file (reconcile the file when its backing source drifts). Each per-model
@@ -62,8 +70,8 @@ file also carries its own `last-verified` header.
 | Reference file | Backed by |
 |----------------|-----------|
 | `techniques.md` · `techniques-advanced.md` | #1, #2 (template variables now covered by #2; former #5 retired) |
-| `models/opus.md` (Opus 5.5 + Opus 5 deltas + legacy Opus 4.8 notes) | **#9** primary (current flagship) + **#3** (Opus 5, previous generation) + **#7** (legacy Opus 4.8) + **#15** (untracked, cited for the `cryptanalysis` category's model scope) |
-| `models/fable.md` (Fable 5.2 / Mythos 5.2 + legacy Fable 5.1 / Fable 5 deltas) | **#13** primary (current frontier) + **#8** (Fable 5.1, now legacy) + **#4** (Fable 5 base) + **#12**, **#14**, **#16** (untracked, cited only for fallback-target facts) |
+| `models/opus.md` (Opus 5.5 + Opus 5 deltas + legacy Opus 4.8 notes) | **#9** primary (current flagship) + **#3** (Opus 5, previous generation) + **#7** (legacy Opus 4.8) + **#19** (untracked, cited for the `cryptanalysis` category's model scope — supersedes #15, which now only links out to it) |
+| `models/fable.md` (Fable 5.2 / Mythos 5.2 + legacy Fable 5.1 / Fable 5 deltas) | **#13** primary (current frontier) + **#8** (Fable 5.1, now legacy) + **#4** (Fable 5 base) + **#12**, **#14** (untracked, no longer state fallback targets directly) + **#17**, **#18** (untracked, the current fallback-target and preserved-thinking facts) |
 | `models/sonnet.md` (Sonnet 5.5 + Sonnet 5 deltas) | **#10** primary (current flagship) + **#6** (Sonnet 5, previous generation) |
 | `models/haiku.md` (Haiku 5.5 + legacy Haiku 4.5 notes) | **#11** primary (current flagship, first dedicated Haiku page) + **#2** for the legacy Haiku 4.5 section (no dedicated 4.5 page ever shipped) |
 
@@ -128,7 +136,8 @@ file also carries its own `last-verified` header.
   safeguard for research aimed at breaking widely used cryptography deployed in real-world systems (including
   legacy/deprecated schemes; some benign math research can trigger it too) now has its own named category,
   confirmed on **Claude Fable 5.2 / Mythos 5.2** and **Claude Opus 5.5** only — their own dedicated pages (#13,
-  #9) and the cross-model table (#15) all agree on this scope. These refusals can carry either `cryptanalysis`
+  #9) and the cross-model category table (now at #19, re-confirmed unchanged this cycle; was inline on #15
+  before that page's restructuring) all agree on this scope. These refusals can carry either `cryptanalysis`
   or plain `cyber`, so handle both; the Cyber Verification Program doesn't lift either. Not present on Sonnet
   5.5, Haiku 5.5, or Fable 5.1's own pages as fetched this cycle — recheck whether it spreads to them next
   cycle. Fixed in `models/opus.md` and `models/fable.md`.
@@ -138,8 +147,8 @@ file also carries its own `last-verified` header.
   `reasoning_extraction`, `general_harms`); **Haiku 5.5 also names 5**, matching Sonnet 5.5 (`cyber`,
   `frontier_llm`, `bio`, `general_harms`, and `reasoning_extraction` — **resolved 2026-12-07:** its own page's
   category list omits `reasoning_extraction`, but states it separately in the same section, and the cross-model
-  `refusals-and-fallback` page (#15) now lists Haiku 5.5 among the models that return it, settling two prior
-  cycles' open question); **Fable 5.2 names 6 plus a `null` fallback** (`cyber`, `cryptanalysis` — new this
+  categories reference (now at #19; was inline on #15) lists Haiku 5.5 among the models that return it,
+  settling two prior cycles' open question); **Fable 5.2 names 6 plus a `null` fallback** (`cyber`, `cryptanalysis` — new this
   cycle, see above — `bio`, `frontier_llm`, `reasoning_extraction`, `general_harms`, `null`) — widened from Fable
   5.1's 3 (`cyber`, `bio`, `reasoning_extraction`, no `frontier_llm`/`general_harms`/`cryptanalysis`), now
   exceeding Sonnet 5.5's taxonomy by the explicit `null` catch-all plus the narrow `cryptanalysis` carve-out.
@@ -169,32 +178,34 @@ file also carries its own `last-verified` header.
   fetched this cycle don't mention it either way.
 - **Refusal categories & fallback (Fable family)** — **Fable 5.2** widened to 6 named categories plus `null`
   (`cyber`, `cryptanalysis`, `bio`, `frontier_llm`, `reasoning_extraction`, `general_harms`, `null`) — see the
-  taxonomy item above. **Changed 2026-12-14:** its fallback targets are now **Claude Fable 5.1, Claude Opus
-  5, and Claude Opus 4.8** (three), per the `fallback-credit` page (#16); the untracked "What's new in Claude
-  Fable 5.2" page (#14), which previously stated "Claude Opus 4.8 and Claude Opus 5" directly in text, no
-  longer names the targets itself and now just links out to #16. **Fable 5.1** (now legacy) keeps its
-  narrower 3-category taxonomy (`cyber`, `bio`, `reasoning_extraction`) and its own two fallback targets are
-  unchanged (Claude Opus 4.8 and Claude Opus 5), now independently re-confirmed via #16 rather than resting
-  solely on the retired page #12 (see row #12 above — flag resolved this cycle). `models/fable.md` and
-  `examples.md` updated to match. On **Fable 5.2** and **Fable 5.1**, false positives are down from Fable 5's
-  launch and source-code vulnerability finding is permitted; the three triggers (compile-check phrasing,
-  lesser-known languages, base64 in tool output) persisted unchanged this cycle and apply to both
-  generations.
-- **Preserved thinking / append-only history** — editing earlier turns invalidates later thinking blocks: a
-  400 for accounts created on or after **2026-08-31** (unchanged this cycle), still not universal as of
-  2026-11-16. The best-practices page's (#2) migration note now enumerates **seven** models — "Claude Fable
-  5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Mythos 5.1, Claude Opus 5.5, Claude Sonnet 5.5, and Claude
-  Haiku 5.5" — up from the four named last cycle (Fable 5.1, Opus 5.5, Sonnet 5.5, Haiku 5.5): Fable 5.2 and
-  Mythos 5.2 are the additions, confirmed independently on Fable 5.2's own "What's new" page (#14, its
-  "Editing earlier turns invalidates thinking blocks" breaking-change section). Still confirmed *not* Fable
-  5/Mythos 5, Opus 5, or Sonnet 5. The opt-in `thinking.block_binding.prefix_mismatch_behavior: "drop_block"`
-  (beta, `thinking-binding-controls-2026-08-01`) escape hatch is unchanged and documented in `models/fable.md`
-  and `models/opus.md`. Recheck the enforcement date and whether it has gone universal, and whether it
-  extends to Sonnet 5.5 / Haiku 5.5's own pages explicitly (neither states it in those terms as fetched this
-  cycle — only the central migration note and the Fable pages do). One previously untracked nuance, still not
-  folded into our docs as it's Mythos-specific and below this library's bar for per-model nuance: the
-  enforcement table gives **Claude Mythos 5.1** a 400 regardless of account-creation date (unlike the other
-  5.1-era models) — recheck whether Mythos 5.2 inherits the same carve-out.
+  taxonomy item above. Its fallback targets are **Claude Fable 5.1, Claude Opus 5, and Claude Opus 4.8**
+  (three), confirmed this cycle on the canonical `fallback-models` reference page (#17, which superseded #16
+  for this fact when #16 was restructured — see row #16/#17 above); the untracked "What's new in Claude
+  Fable 5.2" page (#14) still just links out rather than naming the targets itself. **Fable 5.1** (now
+  legacy) keeps its narrower 3-category taxonomy (`cyber`, `bio`, `reasoning_extraction`), and its own
+  fallback targets, also confirmed via #17, are **Claude Opus 5 and Claude Opus 4.8**. `models/fable.md` and
+  `examples.md` already matched this and needed no change. On **Fable 5.2** and **Fable 5.1**, false
+  positives are down from Fable 5's launch and source-code vulnerability finding is permitted; the three
+  triggers (compile-check phrasing, lesser-known languages, base64 in tool output) persisted unchanged this
+  cycle and apply to both generations.
+- **Preserved thinking / append-only history** — editing earlier turns invalidates later thinking blocks, on
+  **seven** models: Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Mythos 5.1, Claude Opus 5.5,
+  Claude Sonnet 5.5, and Claude Haiku 5.5 (still confirmed *not* Fable 5/Mythos 5, Opus 5, or Sonnet 5).
+  **Corrected this cycle — the 400 isn't uniform across those seven.** The best-practices page (#2) no longer
+  enumerates them inline at all; it now links out to the dedicated `preserved-thinking/prefix-checks` page
+  (new source #18), whose own per-model table shows the failure mode actually splits in two: **Claude Fable
+  5.2, Claude Mythos 5.2, and Claude Mythos 5.1 always 400** on an invalidated block, unconditionally — no
+  account-date gate at all, resolving (the other way than assumed) the Mythos-5.1-specific nuance flagged two
+  cycles ago, since Fable 5.2 and Mythos 5.2 turn out to share it too, not just Mythos 5.1. **Claude Fable
+  5.1, Claude Opus 5.5, Claude Sonnet 5.5, and Claude Haiku 5.5 instead only "possibly" 400**, and only on
+  Amazon Bedrock and Google Cloud (Google managed): there, the 400 applies to accounts/projects that first
+  used Claude on that platform on or after **2026-08-31**; elsewhere, or for pre-cutoff accounts/projects on
+  those two platforms, a failing block can instead reach the model unbilled with no error. Fixed in
+  `models/fable.md` (the shared section both `models/opus.md` and the lean appendix defer to) and in
+  `techniques-advanced.md`'s brief mention. The opt-in
+  `thinking.block_binding.prefix_mismatch_behavior: "drop_block"` (beta,
+  `thinking-binding-controls-2026-08-01`) escape hatch is unchanged and still documented in `models/fable.md`
+  and `models/opus.md`.
 - **Turn-scoped and mid-conversation system messages** — the `clear_at: "next_user_message"` and
   `thinking.display: "updates"` mechanics are in **beta** (headers `mid-conversation-system-clear-at-2026-08-21`,
   `thinking-display-updates-2026-08-18`), unchanged this cycle and now confirmed used identically on Opus 5.5
