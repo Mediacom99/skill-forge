@@ -5,6 +5,114 @@ All notable changes to skill-forge are documented here. Format follows
 
 ## [Unreleased]
 
+## prompt-crafting 0.7.12 — 2026-12-28
+
+Scheduled reconcile cycle. **Major finding: Claude Opus 5.6 and Claude Sonnet 5.6 have shipped**, superseding
+Opus 5.5 and Sonnet 5.5 as the current Opus and Sonnet flagships — found via the `claude-prompting-best-practices`
+page's (#2) now-updated model-guidance table, which named two dedicated pages this library didn't track
+(`prompting-claude-opus-5-6`, `prompting-claude-sonnet-5-6`, added as sources #20 and #21). Neither page had a
+hash entry to drift against — the same structural gap that let Fable 5.2 go undetected in the 0.7.7 cycle:
+hash-diffing can only flag drift on a URL already in `.source-hashes.json`; it can't discover a brand-new page.
+Haiku did not move this cycle — Haiku 5.5 remains the current Haiku flagship. Also re-fetched every other
+tracked and untracked source by hand (issue #20's drift flag on `claude-prompting-best-practices` was the only
+open one, and this cycle's findings go well beyond it).
+
+### Checked
+- `overview`, `claude-prompting-best-practices`, `prompting-claude-opus-5`, `prompting-claude-opus-5-5`,
+  `prompting-claude-opus-4-8`, `prompting-claude-sonnet-5`, `prompting-claude-sonnet-5-5`,
+  `prompting-claude-haiku-5-5`, `prompting-claude-fable-5`, `prompting-claude-fable-5-1`,
+  `prompting-claude-fable-5-2`, `fable-5-2/whats-new-fable-5-2`, `refusals-and-fallback`, `fallback-credit`,
+  `refusals-and-fallback/reference/fallback-models`, `refusals-and-fallback/reference/categories`,
+  `preserved-thinking/prefix-checks` — all reconciled against the live docs (no 404s, no moved URLs); every
+  fact not called out below still matches `techniques.md`, `techniques-advanced.md`, `examples.md`, and the
+  untouched parts of every `models/*.md` file exactly.
+
+### Added
+- **Source #20 — `prompting-claude-opus-5-6`** (current Opus flagship). `models/opus.md` rewritten to target
+  it primarily, mirroring how prior cycles retargeted the file when a family's flagship changed (Opus 5→5.5
+  in 0.7.3). Former Opus 5.5 content moved into a new "If the target is Claude Opus 5.5 (previous Opus
+  generation)" delta section. New Opus 5.6 material: effort stays `medium`-default but thinks more per turn
+  at the same level; keeping research focused (new throttling prompt, 10–33% cost cut in testing); asking for
+  progress updates (needs an explicit "state your plan first" instruction, unlike 5.5); reducing unnecessary
+  check-ins; speeding up and 1-hour-caching slow commands; leaving `max_tokens` headroom for compaction
+  summaries (≥16,000, or ≥64,000 at `xhigh`/`max`); asking for full detail in written work (**Opus 5.6 writes
+  more concisely by default than 5.5 — a reversal** from earlier Opus generations' verbosity); keeping replies
+  within a word limit; having the model work out calculations step by step; keeping quote/code blocks under
+  their bullets; asking for more polished visual work; time estimates; and safeguard refusals gaining
+  **`frontier_llm`** (absent from Opus 5.5's own page) plus a wider `cryptanalysis`/math-research carve-out.
+- **Source #21 — `prompting-claude-sonnet-5-6`** (current Sonnet flagship). `models/sonnet.md` rewritten the
+  same way; former Sonnet 5.5 content moved into "If the target is Claude Sonnet 5.5 (previous generation)".
+  New Sonnet 5.6 material: effort default **drops to `medium`** (from 5.5's `high`) and the model works more
+  thoroughly per level (~10% more cost at default on coding, in Anthropic's own testing); **`between_tools`
+  thinking mode is removed — adaptive thinking is Sonnet's only mode now, same shape as Opus**; limiting
+  unrequested changes/questions, long web research, and computer-use pauses; speeding up webpage edits;
+  asking for progress updates and complete final reports; saving progress to memory; using compaction on long
+  tasks (with two alternate summarization prompts — one that keeps file paths verbatim, one that keeps early
+  conversation details); reducing calls to removed tools; reinforcing system-prompt rules against user
+  pushback; restoring citations suppressed by anti-Markdown rules; and **following formatting instructions
+  very closely** (an old anti-list rule can now suppress lists almost entirely). Safeguard refusals reach
+  **all six categories**, gaining `cryptanalysis` (Sonnet's first generation to carry it) and a broader
+  biology safeguard — with a named per-category default-fallback map (`cyber`/`frontier_llm` → Sonnet 5;
+  `bio`/`cryptanalysis` → Sonnet 5.5; `reasoning_extraction`/`general_harms` → none).
+
+### Changed
+- **`models/opus.md`, `models/sonnet.md`, `models/fable.md`, `techniques-advanced.md`**: preserved thinking's
+  400-on-invalidated-block behavior is no longer "possibly" for Opus 5.6 and Sonnet 5.6 — both 400 **by
+  default**, the same unconditional behavior as Fable 5.2/Mythos 5.2/Mythos 5.1, confirmed on the
+  `preserved-thinking/prefix-checks` page (#18). Their own previous generations (Opus 5.5, Sonnet 5.5) keep
+  the account/platform-gated "possibly 400" behavior. Nine models now have preserved thinking at all (up from
+  seven); `models/fable.md`'s shared cross-model note, deferred to by the other files, rewritten accordingly.
+- **`models/opus.md`, `models/sonnet.md`**: computer use on both new flagships accepts only
+  `computer_toolset_20260801` — `computer_20251124` now 400s everywhere, including on Amazon Bedrock (where
+  Opus 5.5 and Sonnet 5.5 still accept it).
+- **`models/fable.md`**: the `cryptanalysis` safeguard-refusal note ("shared only with Opus 5.5") updated to
+  also name Claude Opus 5.6 and Claude Sonnet 5.6, both newly confirmed on the `reference/categories` page
+  (#19) alongside Fable 5.2/Mythos 5.2 and Opus 5.5.
+- **`models/haiku.md`**: re-pointed its `reasoning_extraction` citation from source #15 to #19 (see Fixed,
+  below) and its "step up to Sonnet 5.5" cross-reference to Sonnet 5.6; bumped `last-verified`.
+- **`techniques.md`, `techniques-advanced.md`**: added Opus 5.6 and Sonnet 5.6 to the prefill-removal and
+  adaptive-thinking-only model lists; noted Sonnet 5.6 dropping `between_tools` entirely, joining Opus in
+  having no disable option at any effort.
+- **`_sources.md`**: added sources #20 and #21; updated rows #9, #10 (now previous-generation), #17, #18, #19
+  with this cycle's facts; bumped `last-verified` to 2026-12-28 and replaced the cycle note with a summary of
+  the Opus 5.6/Sonnet 5.6 discovery and its downstream fixes.
+
+### Fixed
+- **`models/haiku.md`'s citation for the `reasoning_extraction` category pointed at a section that no longer
+  exists.** Source #15 (`refusals-and-fallback`)'s "Keep reasoning in thinking blocks" section — previously
+  cited there and in the volatile-items note below — isn't on the live page under that name or any form
+  found this cycle. The per-model list for this fact now lives only at #19's (`reference/categories`) own
+  "Reasoning extraction" section, which already includes Claude Opus 5.6 and Claude Sonnet 5.6 among the
+  models that can return the category. Re-pointed both citations; no change to the underlying model list
+  itself, which was already accurate — only the source backing it was stale.
+
+### Flagged for a human
+- **Whether Opus 5.6 also excludes `general_harms` from server-side fallback on Opus 5.5** is unresolved: the
+  `reference/categories` page states the `general_harms`/`reasoning_extraction` fallback exclusion
+  specifically for "Claude Opus 5.6 and Claude Sonnet 5.6," not for Opus 5.5 — it may be a genuinely new rule,
+  or just newly stated. `models/opus.md`'s Opus 5.5 delta section still says 5.5 "retries every category
+  except `reasoning_extraction`" (unchanged from before this cycle) pending stronger evidence either way.
+- **Opus 5.6's own category table doesn't explicitly confirm or rule out `general_harms`** — its wording
+  ("`cyber`, `cryptanalysis`, `bio`, `frontier_llm`, and `reasoning_extraction`, among others") is less
+  definitive than Sonnet 5.6's explicit "All six." `models/opus.md` now says to handle every category value
+  regardless rather than asserting a count; a human with API access could confirm by triggering a
+  general-harms-shaped refusal on Opus 5.6 directly.
+- **Sonnet 5.6's migration guide documents a new `schema_enforcement_failed` stop reason** (rare structured-outputs/
+  strict-tool schema mismatches) and raised strict-tool complexity limits (256 tools, not 20) — judged too
+  deep into API surface for this lean prompting reference and left out; a maintainer building a
+  structured-outputs-heavy integration on Sonnet 5.6 should read the migration guide directly rather than
+  relying on this library for that detail.
+- **`.source-hashes.json` still only tracks the original seven URLs.** Six prompting pages now need adding
+  (seeded `null`): `prompting-claude-opus-5-6` and `prompting-claude-sonnet-5-6` (new this cycle), plus the
+  still-missing `prompting-claude-fable-5-2`, `prompting-claude-opus-5-5`, `prompting-claude-sonnet-5-5`, and
+  `prompting-claude-haiku-5-5` (flagged every cycle since 0.7.5–0.7.11). Editing that file is out of scope for
+  this skill — it's owned exclusively by the check-sources Action. The structural gap this causes — hash-diffing
+  cannot discover a brand-new page, only drift on one already tracked — is now responsible for two missed
+  releases (Fable 5.2 in 0.7.7, Opus 5.6/Sonnet 5.6 this cycle); a maintainer may want to consider a
+  periodic manual model-guidance-table diff as a backstop, independent of the hash file.
+- **`plugin.json` / `SKILL.md` are still at `0.7.0`** while this changelog has moved through 0.7.1–0.7.12 —
+  flagged every cycle since 0.7.4, still unresolved.
+
 ## prompt-crafting 0.7.11 — 2026-12-21
 
 Scheduled reconcile cycle. Re-fetched all thirteen tracked prompting pages plus the untracked cross-model

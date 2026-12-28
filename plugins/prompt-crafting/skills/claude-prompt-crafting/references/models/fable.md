@@ -1,11 +1,12 @@
 <!--
-last-verified: 2026-12-21
+last-verified: 2026-12-28
 sources: _sources.md #13 — prompting-claude-fable-5-2 (Fable 5.2 / Mythos 5.2 — the default target here, current frontier)
          _sources.md #8 — prompting-claude-fable-5-1 (Fable 5.1 / Mythos 5.1 — now legacy, previous generation)
          _sources.md #4 — prompting-claude-fable-5 (Fable 5 / Mythos 5 — the base Fable 5.1 built on)
          _sources.md #14 — whats-new-fable-5-2 (untracked, cited only for the breaking API changes; no longer states fallback targets directly)
          _sources.md #17 — refusals-and-fallback/reference/fallback-models (untracked; the canonical permitted-fallback-target table, which now supersedes #16 for that fact)
          _sources.md #18 — preserved-thinking/prefix-checks (untracked; cited for the per-model 400-vs-possible-400 split)
+         _sources.md #19 — refusals-and-fallback/reference/categories (untracked; cited for the `cryptanalysis` category's model scope, now also shared with Opus 5.6 and Sonnet 5.6)
 scope: Per-model tuning for the Fable family (frontier — long-horizon, agentic, ambiguity-tolerant).
 Written for Claude Fable 5.2 / Mythos 5.2; what differs on the legacy Fable 5.1 / Mythos 5.1 and
 Fable 5 / Mythos 5 generations is in the sections below. Loaded at craft time only when the target
@@ -160,13 +161,14 @@ Fable 5.1 is now a legacy model.
 
 ## Safeguard refusals & fallback — taxonomy widened to match Sonnet 5.5, plus a narrow cryptography carve-out
 - Now names **six** categories (up from Fable 5.1's three) plus an uncategorized fallback: **`cyber`**
-  (vuln-finding in source code allowed; high-risk dual-use not; shared only with Opus 5.5, a narrow safeguard
-  under this category can also return a refusal for research aimed at breaking widely used cryptography
-  deployed in real-world systems, including legacy/deprecated schemes — some benign math research can
-  trigger it too), **`cryptanalysis`** (**new this cycle** — the dedicated category for that same narrow
-  safeguard; these refusals can carry either category, so handle both; the Cyber Verification Program
-  doesn't lift either), **`bio`** (everyday health/education unaffected), **`frontier_llm`** (assisting a
-  competing model's development — new to the Fable family this generation), **`reasoning_extraction`**
+  (vuln-finding in source code allowed; high-risk dual-use not), **`cryptanalysis`** (a safeguard under this
+  category — shared with Opus 5.5, **and, new this cycle, with Claude Opus 5.6 and Claude Sonnet 5.6** — can
+  return a refusal for research aimed at breaking widely used cryptography deployed in real-world systems,
+  including legacy/deprecated schemes, and (per Opus 5.6/Sonnet 5.6's pages) math/complexity-theory/
+  theoretical-CS research that might indirectly help break such cryptography; some benign-seeming research can
+  trigger it too; these refusals can carry either `cryptanalysis` or plain `cyber`, so handle both; the Cyber
+  Verification Program doesn't lift either), **`bio`** (everyday health/education unaffected), **`frontier_llm`**
+  (assisting a competing model's development — new to the Fable family this generation), **`reasoning_extraction`**
   (don't ask the model to reproduce its reasoning as response text — read `display: "summarized"` thinking
   instead), **`general_harms`** (another usage-policy area; can trigger on benign work), and **`null`**
   (refusal doesn't map to a named category). A decline returns `stop_reason: "refusal"` with a
@@ -222,14 +224,15 @@ guidance for them are 5.1-specific — don't port 5.2's wording verbatim:
   reasoning. (Server-side compaction already does this.)
 
 ## Preserved thinking / append-only history (shared across the current family)
-Editing earlier turns invalidates later thinking blocks, but the failure mode is no longer uniform across the
-seven models that have preserved thinking at all — **corrected this cycle, the account-date gate doesn't
-apply to every one of them.** **Claude Fable 5.2, Mythos 5.2, and Mythos 5.1 always 400** on an invalidated
-block. **Fable 5.1, Opus 5.5, Sonnet 5.5, and Haiku 5.5 only *may* 400:** on Amazon Bedrock and Google Cloud
-(Google managed) the 400 applies to accounts/projects that first used Claude there on or after
-**2026-08-31**; otherwise (or for accounts there from before that date) the stale thinking can instead reach
-the model unbilled, with no error. (Fable 5/Mythos 5, Opus 5, and Sonnet 5 have no preserved thinking at
-all.) Keep the conversation append-only: per-turn reminders as
+Editing earlier turns invalidates later thinking blocks, but the failure mode is not uniform across the nine
+models that have preserved thinking at all. **Claude Fable 5.2, Mythos 5.2, Mythos 5.1, Claude Opus 5.6, and
+Claude Sonnet 5.6 always 400** on an invalidated block (**Opus 5.6 and Sonnet 5.6 added this cycle** — both
+new current flagships, and both 400 by default rather than the account-gated "possible 400" their own
+previous generations had). **Fable 5.1, Opus 5.5, Sonnet 5.5, and Haiku 5.5 only *may* 400:** on Amazon
+Bedrock and Google Cloud (Google managed) the 400 applies to accounts/projects that first used Claude there on
+or after **2026-08-31**; otherwise (or for accounts there from before that date) the stale thinking can
+instead reach the model unbilled, with no error. (Fable 5/Mythos 5, Opus 5, and Sonnet 5 have no preserved
+thinking at all.) Keep the conversation append-only: per-turn reminders as
 turn-scoped system messages, instruction/tool changes via mid-conversation system messages, no rewriting
 `system`/`tools` or summarizing older turns in place; let server-side compaction or context editing trim
 instead. The opt-in `thinking.block_binding.prefix_mismatch_behavior: "drop_block"` (beta,

@@ -1,5 +1,5 @@
 <!--
-last-verified: 2026-12-21
+last-verified: 2026-12-28
 sources: see _sources.md (official Anthropic prompt-engineering docs)
 scope: DEEP APPENDIX — load only for agentic / tool-use / long-context / RAG / multi-agent /
 eval prompts, or under --deep. The lean core is in techniques.md.
@@ -47,9 +47,11 @@ eval prompts, or under --deep. The lean core is in techniques.md.
   current Fable 5.2's page — likely resolved; re-test before porting the workaround forward.)*
 - **Keep the history append-only.** Append each assistant turn exactly as returned, thinking blocks included.
   Rewriting `system`/`tools`, injecting-then-removing per-turn reminders, or summarizing older turns in place
-  breaks the prompt cache — and on Fable 5.2, Fable 5.1, Opus 5.5, Sonnet 5.5, and Haiku 5.5 invalidates every
-  later thinking block (Fable 5.2 always 400s; the others 400 only for newer accounts on some platforms — see
-  `models/fable.md`). Put per-turn reminders in turn-scoped system messages and
+  breaks the prompt cache — and on Fable 5.2, Fable 5.1, Opus 5.6, Opus 5.5, Sonnet 5.6, Sonnet 5.5, and
+  Haiku 5.5 invalidates every later thinking block. The split is no longer just "new vs. old": Fable 5.2 /
+  Mythos 5.2 / Mythos 5.1, **and now Opus 5.6 and Sonnet 5.6** (both new current flagships this cycle), 400 by
+  default on an invalidated block; Fable 5.1, Opus 5.5, Sonnet 5.5, and Haiku 5.5 only *possibly* 400 (gated
+  by account/platform — see `models/fable.md`). Put per-turn reminders in turn-scoped system messages and
   let server-side compaction / context editing do the trimming.
 - **Never put user-authored text inside a `tool_result` block, and don't place harness reminders right after
   one on every turn.** On Sonnet 5.5 and Haiku 5.5, text that lands immediately after a tool result — a
@@ -77,13 +79,15 @@ eval prompts, or under --deep. The lean core is in techniques.md.
   model- and generation-specific — **Sonnet 5** and **Haiku 5.5** default to on, disable via
   `thinking: {type: "disabled"}` (Sonnet 5: any effort; Haiku 5.5: effort ≤ `high` only — 400 at `xhigh`/`max`,
   and it's Haiku's *first* generation with `effort` at all); **Opus 5** (previous Opus generation) also
-  defaults to on, disable only at effort ≤ `high`; **Sonnet 5.5** (current Sonnet flagship) defaults to on
+  defaults to on, disable only at effort ≤ `high`; **Sonnet 5.5** (previous Sonnet generation) defaults to on
   with no `disabled` mode at all — its lowest setting is the distinct `thinking: {type: "between_tools"}`,
-  accepted only at effort ≤ `high`; **Opus 5.5** (current Opus flagship) and the Fable family (5.2 / 5.1 / 5,
-  Mythos 5.2 / 5.1 / 5) are adaptive-thinking-only with **no disable option at all**, regardless of effort; legacy
-  Opus 4.8 / Sonnet 4.6 / Haiku 4.5 default to off (Haiku 4.5 via the now-deprecated `budget_tokens`, not
-  `effort`). Confirm the model's default and disable mechanism in its `models/*.md` file before assuming
-  either way — don't assume the previous and current generation of the same family agree.)*
+  accepted only at effort ≤ `high`; **Opus 5.6, Opus 5.5 (current and previous Opus flagships), Sonnet 5.6
+  (current Sonnet flagship — new this cycle: `between_tools` is gone, adaptive is its only mode)**, and the
+  Fable family (5.2 / 5.1 / 5, Mythos 5.2 / 5.1 / 5) are adaptive-thinking-only with **no disable option at
+  all**, regardless of effort; legacy Opus 4.8 / Sonnet 4.6 / Haiku 4.5 default to off (Haiku 4.5 via the
+  now-deprecated `budget_tokens`, not `effort`). Confirm the model's default and disable mechanism in its
+  `models/*.md` file before assuming either way — don't assume the previous and current generation of the same
+  family agree.)*
 - **Overthinking control:** "choose an approach and commit; don't revisit unless new info contradicts it."
 - Only use heavy thinking when it will meaningfully improve the answer; when in doubt, respond directly.
 - *(VOLATILE: parameter names/levels — e.g. `effort: low|medium|high|xhigh|max`, adaptive thinking config —
