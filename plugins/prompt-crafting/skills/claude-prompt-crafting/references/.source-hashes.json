@@ -1,10 +1,10 @@
 {
   "_comment": "Content snapshots for the check-sources.yml drift detector. Only the page's article body is hashed (see check_sources.py). hash=null means not yet captured; the workflow populates and commits real hashes on first run, then compares on each scheduled run. Null every value when normalize() changes, so the next run re-baselines instead of reporting drift on all of them.",
-  "last_updated": "2026-12-21",
+  "last_updated": "2026-12-28",
   "sources": {
     "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview": "3256da235e47bd46fcde5eccb6fab0554d9e9d802a149dca59c86ba181aec571",
-    "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices": "50d535654daaa1fe5372d8f2f2c0da8dff3e65750de77b1b3aaab5b60a9e1339",
-    "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-4-8": "eb214a54feef31cfa3dbb37b14f739c302073bc2b06f45be8807623d150f9388",
+    "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices": "53626da3e82ef3a109e29e8c81c1078f0d80e39688667b37d2ec2f105b72baba",
+    "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-4-8": "f194a8fda1c9b59a6f6ec4ee140a411904820d9ba8ea59d08db5b555484ca1e1",
     "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5": "689d596e7703f6dfe5b4c9a64a8ea1dbb7c1044b792a518fc5ddc5e7e37aae7f",
     "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5": "b40252725c10c3704de01fbe789f4ee013033e0129484ecc91ef2e1a11a68fad",
     "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5": "587abf527bfdc646890fa280062e5261c819f709031eef9e2fcf9c4ea8d1368c",
