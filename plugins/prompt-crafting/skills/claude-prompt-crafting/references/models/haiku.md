@@ -1,12 +1,14 @@
 <!--
-last-verified: 2026-12-07
+last-verified: 2026-12-28
 sources: _sources.md #11 — prompting-claude-haiku-5-5 (dedicated Haiku 5.5 page — first-ever dedicated
          Haiku prompting page, current Haiku flagship)
-         _sources.md #15 — refusals-and-fallback (untracked, cross-model page; cited only to confirm the
-         reasoning_extraction category below)
+         _sources.md #19 — refusals-and-fallback/reference/categories (untracked; cited to confirm the
+         reasoning_extraction category below — re-pointed this cycle from #15, whose own
+         "Keep reasoning in thinking blocks" section no longer exists)
 scope: Per-model tuning for Claude Haiku 5.5 (current Haiku flagship, claude-haiku-5-5). Loaded at craft time
 only when the target model is Haiku. Haiku 4.5 is now the legacy generation (no dedicated page of its own;
-see the closing section).
+see the closing section). Still the current Haiku flagship this cycle — Opus and Sonnet moved to 5.6, Haiku
+did not.
 -->
 
 # Tuning for Claude Haiku 5.5
@@ -117,4 +119,4 @@ steps instead of leaning on deep reasoning (route genuinely hard reasoning to So
 
 ## When to pick Haiku
 - High-throughput or latency-critical steps where the task is well-defined and the format is fixed. Step **up
-  to Sonnet 5.5** (see `models/sonnet.md`) when a step needs more general capability or non-trivial reasoning.
+  to Sonnet 5.6** (see `models/sonnet.md`) when a step needs more general capability or non-trivial reasoning.
